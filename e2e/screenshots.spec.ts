@@ -118,6 +118,8 @@ for (const width of widths) {
     await page.getByRole("button", { name: /send message/i }).click();
     const panel = page.getByRole("status").filter({ hasText: "Message sent" });
     await expect(panel).toHaveAttribute("data-dry-run", "");
+    // The action runs in a transition, so the page cross-fades (200ms).
+    await page.waitForTimeout(400);
     await page.screenshot({
       path: `test-results/screenshots/contact-${width}-sent${reducedMotion ? "-reduced" : ""}.png`,
       fullPage: true,

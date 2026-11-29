@@ -169,4 +169,42 @@ Proposed. Stu edits AGENTS.md and the design system.
 
 ## Result
 
-Filled at close-out.
+Built as planned: design A, name, email and message, Resend through `fetch` (no SDK), test sender by default, honeypot plus a 3-second minimum, works without JavaScript, `CONTACT_DRY_RUN` for e2e.
+
+**Changed from the plan, and why**
+
+- **Build order (Stu's request):** the form UI and an action with an unwired send came first; Resend was wired after Stu reviewed the approach. The email builder moved from step 1 to the Resend step so all Resend work landed together.
+- **Two extra files:** `submit.ts` holds the action's logic (spam, validation, dry run, delivery) as a plain function, so it is tested without Next or `process.env`; `action.ts` is a thin `"use server"` wrapper. `deliver.ts` reads the settings and calls Resend, so missing-setting cases are tested with a plain object.
+- **Resend timeout:** the call gives up after 10 seconds, so a slow Resend can't leave a visitor on "Sending…".
+- **Logging:** Resend's error messages can contain addresses (the test-sender rule names the account address), so only the HTTP status and the error `name` are logged, and a name that isn't a plain identifier is dropped.
+- **The action passes the three settings by name**, not all of `process.env` (also needed for the types).
+- **Field text uses `text-body`** (18px), found in the screenshot comparison.
+- **Form to panel cross-fades:** the action runs in a transition, so the root `<ViewTransition default="page-fade">` fades the page for 200ms (opacity only, instant under reduced motion). Kept, as it follows the motion rules.
+- **E2E investigation:** intermittent hangs during the build were the Mac sleeping mid-run (matched to `pmset` sleep times), not the code. Long runs use `caffeinate -i`.
+
+**Test files changed**
+
+- New: `src/features/contact/schema.test.ts`, `spam.test.ts`, `submit.test.ts`, `email.test.ts`, `deliver.test.ts`, `src/lib/resend.test.ts`, `e2e/contact.spec.ts`.
+- `src/styles/tokens.test.ts`: `ink-muted` is at least 3:1 on `surface` and `surface-raised` (field borders).
+- `e2e/screenshots.spec.ts`: `/contact` with errors and after sending, at 375, 768 and 1440px.
+- `playwright.config.ts`: `webServer.env: { CONTACT_DRY_RUN: "1" }`.
+
+**Checks run:** typecheck, lint, 230 unit tests, `npm run build` (`/contact` stays static), e2e and axe 173 of 173 on a fresh server, 66 screenshots.
+
+**Screenshots against design A** (`docs/designs/06-contact-375.png`, `-1440.png`)
+
+- Fixed: field text was 16px, not body size; field height followed.
+- Mockup artifact: fields, panels and the button are rounded in the app (`radius-md`, `radius-sm`) and square in the mockup, which can't read the radius tokens from raw `tokens.css`.
+- Not this plan's files: the `→` in the button renders long because the mono font loads only the `latin` subset (the site's `←` back links do the same); the header's menu icon and spacing differ from the mockup's stand-in.
+
+**Found, not fixed (outside this plan)**
+
+- Not-found pages (`/blog/nope`, `/work/nope`) show a duplicate `<meta name="robots">` from the second visit to a long-running server. Fresh servers, as in CI, pass.
+- The case study "long code line scrolls" test failed once in a parallel run and passed 10 of 10 alone.
+
+**Pending for Stu**
+
+- Add `RESEND_API_KEY` and `CONTACT_TO` in Vercel (Preview and Production).
+- Send one real message (locally with `npm run dev`, then on a preview deploy): it arrives, and Reply goes to the sender.
+- On your phone: are the errors clear, and does the keyboard show `@` for the email field?
+- Rewrite the deck and the panel copy ("usually within two working days" is a placeholder).
