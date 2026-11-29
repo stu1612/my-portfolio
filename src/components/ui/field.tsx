@@ -20,7 +20,7 @@ type TextAreaProps = CommonProps & {
 // Framed field (design option A). The border is ink-muted, never hairline:
 // a field's edge is a UI boundary and needs 3:1 against the page.
 const control =
-  "w-full rounded-md border border-ink-muted bg-surface-raised px-4 py-2 text-ink focus-ring aria-invalid:border-error";
+  "w-full rounded-md border border-ink-muted bg-surface-raised px-4 py-2 text-body text-ink focus-ring aria-invalid:border-error";
 
 /** A labelled text input or textarea with an optional hint and error. */
 export function Field(props: InputProps | TextAreaProps) {
