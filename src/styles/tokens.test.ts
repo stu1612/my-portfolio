@@ -10,7 +10,7 @@ const TEXT_AA = 4.5;
 const UI_AA = 3;
 
 // Borders used only as decoration, so they are exempt from the 3:1 UI rule.
-// Form field borders need their own token that meets 3:1 (plan 06).
+// Form field borders use ink-muted, tested below (plan 06).
 const decorative = ["hairline"];
 
 const textOnSurfaces = ["ink", "ink-muted", "accent", "success", "error"];
@@ -34,6 +34,19 @@ describe.each(["light", "dark"] as const)("%s theme", (theme) => {
       ).toBeGreaterThanOrEqual(TEXT_AA);
     });
   });
+
+  // Form field borders use ink-muted, not hairline: a field's edge is a UI
+  // boundary (plan 06).
+  it.each(surfaces)(
+    `field border (ink-muted) on %s is at least ${UI_AA}:1`,
+    (surface) => {
+      const ratio = contrastRatio(tokens["ink-muted"], tokens[surface]);
+      expect(
+        ratio,
+        `${theme}: --ink-muted on --${surface} is ${ratio.toFixed(2)}:1`,
+      ).toBeGreaterThanOrEqual(UI_AA);
+    },
+  );
 
   it(`focus ring (accent) on surface is at least ${UI_AA}:1`, () => {
     const ratio = contrastRatio(tokens["accent"], tokens["surface"]);
