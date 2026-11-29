@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>06 contact · option B: a letter</title>
+    <!-- Design reference for prompts/06-contact-form.md. Not app code.
+         The email field shows its error state; the panels under the dashed
+         line show the form after sending (mockup only). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="../../../src/styles/tokens.css" />
+    <link rel="stylesheet" href="../05-case-study/base.css" />
+    <link rel="stylesheet" href="../05b-blog/blog.css" />
+    <link rel="stylesheet" href="contact.css" />
+    <style>
+      /* Option B: a letter. No boxes: each field is a line under an ink rule,
+         typed text at body size. Submit is the ending link style, large. */
+      .form {
+        gap: calc(var(--sp) * 8);
+      }
+      .field input,
+      .field textarea {
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid var(--ink);
+        border-radius: 0;
+        padding: calc(var(--sp) * 2) 0;
+        font-size: 1.375rem;
+        line-height: 1.45;
+      }
+      .field textarea {
+        resize: vertical;
+        min-height: 9rem;
+        background-image: repeating-linear-gradient(
+          transparent 0,
+          transparent calc(2rem - 1px),
+          var(--hairline) calc(2rem - 1px),
+          var(--hairline) 2rem
+        );
+        line-height: 2rem;
+        padding-top: 0;
+      }
+      .field.invalid input {
+        border-bottom: 2px solid var(--error);
+      }
+      .submit-letter {
+        justify-self: start;
+        background: none;
+        border: 0;
+        padding: 0;
+        color: var(--ink);
+        font: inherit;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: baseline;
+        gap: calc(var(--sp) * 4);
+      }
+      .submit-letter:hover,
+      .submit-letter:focus-visible {
+        color: var(--accent);
+      }
+      .submit-letter .arrow {
+        transition: transform 150ms cubic-bezier(0.2, 0, 0, 1);
+      }
+      .submit-letter:hover .arrow,
+      .submit-letter:focus-visible .arrow {
+        transform: translateX(8px);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="bar gutter">
+      <a class="meta" href="#">Stu Bolderson</a>
+      <div class="bar-right">
+        <p class="status meta">
+          <span class="dot"></span>Lund 14:32 · Open to work
+        </p>
+        <span class="menu-icon" aria-label="Menu"
+          ><span></span><span></span><span></span
+        ></span>
+      </div>
+    </header>
+
+    <main class="gutter">
+      <div class="col page-head">
+        <p class="meta muted">Contact · Lund, Sweden</p>
+        <h1 class="headline">Let's talk</h1>
+        <p class="dek">
+          Hiring for a frontend or full-stack role in Copenhagen or Skåne, or
+          have a project in mind? Send a message and I'll reply by email.
+        </p>
+      </div>
+      <form class="col form" novalidate>
+        <div class="field">
+          <label class="meta" for="name">Name</label>
+          <input id="name" name="name" autocomplete="name" value="Maja Lind" />
+        </div>
+        <div class="field invalid">
+          <label class="meta" for="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            value="maja@"
+            aria-invalid="true"
+            aria-describedby="email-error"
+          />
+          <p class="error body-sm" id="email-error">
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path d="M8 1.5 15 14H1L8 1.5Z" />
+              <path d="M8 6v4M8 11.5v1" /></svg
+            >Enter an email address like name@example.com.
+          </p>
+        </div>
+        <div class="field">
+          <label class="meta" for="message">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="6"
+            aria-describedby="message-hint"
+          >
+Hi Stu, we're hiring a frontend developer in Malmö and your case studies caught my eye.</textarea>
+          <p class="hint meta" id="message-hint">At least 20 characters</p>
+        </div>
+        <!-- Spam trap: hidden from people, filled by bots -->
+        <div class="sr-only" aria-hidden="true">
+          <label for="website">Website</label>
+          <input id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+        <button class="submit-letter h2" type="submit" style="font-weight: 800">
+          Send <span class="arrow" aria-hidden="true">→</span>
+        </button>
+      </form>
+      <p
+        class="col direct body-sm muted"
+        style="margin-top: calc(var(--sp) * 8)"
+      >
+        Or email <a href="#">boldersonstu@gmail.com</a> directly.
+      </p>
+      <div class="col mock-states">
+        <p class="meta muted">After sending (mockup only)</p>
+        <div class="frame state" role="status">
+          <p class="meta state-label ok">
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path d="M2.5 8.5 6 12l7.5-8" /></svg
+            >Message sent
+          </p>
+          <p class="body-sm">
+            Thanks, Maja. I'll reply to maja@studio.se, usually within two
+            working days.
+          </p>
+          <p><a class="arrow-link meta" href="#">Send another</a></p>
+        </div>
+        <div class="frame state" role="alert">
+          <p class="meta state-label bad">
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path d="M8 1.5 15 14H1L8 1.5Z" />
+              <path d="M8 6v4M8 11.5v1" /></svg
+            >Not sent
+          </p>
+          <p class="body-sm">
+            Something went wrong on my side. Your message is still in the form:
+            try again, or email <a href="#">boldersonstu@gmail.com</a>.
+          </p>
+        </div>
+      </div>
+      <div class="page-end"></div>
+    </main>
+
+    <footer class="foot gutter">
+      <p class="meta muted">© 2026 Stu Bolderson</p>
+    </footer>
+  </body>
+</html>
