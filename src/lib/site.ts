@@ -14,7 +14,7 @@ export const site = {
   copyrightYear: 2026,
   // The CV PDF lives in public/ at this path. Replace the file and update
   // the month; the size is read from the file at build time (src/lib/cv.ts).
-  cv: { href: "/cv/stu-bolderson-cv.pdf", updated: "Nov 2026" },
+  cv: { href: "/cv/Stuart_Bolderson_CV.pdf", updated: "Nov 2026" },
   nav: [
     { label: "Index", href: "/" },
     { label: "About", href: "/about" },

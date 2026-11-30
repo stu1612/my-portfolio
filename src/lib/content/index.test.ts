@@ -82,6 +82,6 @@ describe("loadMdx", () => {
     expect(now).toBeDefined();
     const Content = await loadMdx(now!.code);
     const html = renderToStaticMarkup(createElement(Content));
-    expect(html).toContain("what I am working on now");
+    expect(html).toContain("building a restaurant costing app");
   });
 });

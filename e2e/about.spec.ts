@@ -28,7 +28,7 @@ test("one h1, About, with the intro as the deck", async ({ page }) => {
 
 test("experience is an ordered list led by Sinolabs", async ({ page }) => {
   const items = experience(page).locator("ol > li");
-  await expect(items).toHaveCount(3);
+  await expect(items).toHaveCount(4);
   await expect(items.first()).toContainText("Sinolabs");
 });
 
@@ -56,7 +56,7 @@ test("no testimonial while the frontmatter has none", async ({ page }) => {
 
 test("the CV is a PDF, served with noindex", async ({ page }) => {
   const href = await cvLink(page).getAttribute("href");
-  expect(href).toBe("/cv/stu-bolderson-cv.pdf");
+  expect(href).toBe("/cv/Stuart_Bolderson_CV.pdf");
   const response = await page.request.get(href!);
   expect(response.status()).toBe(200);
   expect(response.headers()["content-type"]).toContain("application/pdf");

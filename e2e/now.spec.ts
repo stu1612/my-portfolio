@@ -5,7 +5,7 @@ import { expect, test, type Page } from "@playwright/test";
 const main = (page: Page) => page.locator("main:visible");
 
 // content/now.mdx frontmatter.
-const UPDATED = "2026-11-24";
+const UPDATED = "2026-11-30";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/now");
@@ -21,16 +21,16 @@ test("the kicker shows the updated date as a time element", async ({
 }) => {
   const time = main(page).locator("header time");
   await expect(time).toHaveAttribute("datetime", UPDATED);
-  await expect(time).toHaveText("24 Nov 2026");
+  await expect(time).toHaveText("30 Nov 2026");
   await expect(main(page).locator("header")).toContainText(
-    "Now · Updated 24 Nov 2026",
+    "Now · Updated 30 Nov 2026",
     { ignoreCase: true },
   );
 });
 
 test("the MDX body renders", async ({ page }) => {
   await expect(main(page).locator("article")).toContainText(
-    "what I am working on now",
+    "building a restaurant costing app",
   );
 });
 
