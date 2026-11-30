@@ -1,0 +1,110 @@
+/* Shared styles for the plan 06 contact mockups. Design reference only, not
+   app code. Builds on ../05-case-study/base.css and ../05b-blog/blog.css. */
+
+/* Visually hidden, still read by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.form {
+  display: grid;
+  gap: calc(var(--sp) * 6);
+}
+.field {
+  display: grid;
+  gap: calc(var(--sp) * 2);
+}
+.hint {
+  color: var(--ink-muted);
+}
+
+/* Error text: colour plus an icon plus words (Must) */
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--sp) * 2);
+  color: var(--error);
+}
+.error svg,
+.state-label svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 2px;
+}
+
+input,
+textarea {
+  font: inherit;
+  color: var(--ink);
+  width: 100%;
+}
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Submit: ink block, mono label (no shadow, mostly square) */
+.submit {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--sp) * 2);
+  padding: calc(var(--sp) * 4) calc(var(--sp) * 6);
+  background: var(--ink);
+  color: var(--surface);
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.submit:hover,
+.submit:focus-visible {
+  background: var(--accent);
+}
+.submit .arrow {
+  transition: transform 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+.submit:hover .arrow,
+.submit:focus-visible .arrow {
+  transform: translateX(4px);
+}
+
+/* Result panels (after sending) */
+.state {
+  padding: calc(var(--sp) * 4) calc(var(--sp) * 6) calc(var(--sp) * 6);
+  display: grid;
+  gap: calc(var(--sp) * 2);
+}
+.state-label {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--sp) * 2);
+}
+.state-label.ok {
+  color: var(--success);
+}
+.state-label.bad {
+  color: var(--error);
+}
+
+.direct a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+/* Mockup-only: labels the extra states shown below the form */
+.mock-states {
+  margin-top: calc(var(--sp) * 16);
+  padding-top: calc(var(--sp) * 4);
+  border-top: 1px dashed var(--hairline);
+  display: grid;
+  gap: calc(var(--sp) * 6);
+}

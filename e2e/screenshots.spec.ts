@@ -1,4 +1,4 @@
-import { test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { routes } from "./routes";
 
 const widths = [375, 768, 1440];
@@ -77,6 +77,52 @@ for (const width of [1024, 1440]) {
     await page.waitForTimeout(300);
     await page.screenshot({
       path: `test-results/screenshots/home-${width}-rest${reducedMotion ? "-reduced" : ""}.png`,
+    });
+  });
+}
+
+// Contact form (plan 06): errors showing, and after sending (dry run).
+for (const width of widths) {
+  test(`screenshot: /contact at ${width}px, errors`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/contact");
+    await expect(page.locator('input[name="startedAt"]')).not.toHaveValue("");
+    const form = page.getByRole("form", { name: "Contact" });
+    await form.getByLabel("Name", { exact: true }).fill("Maja Lind");
+    await form.getByLabel("Email", { exact: true }).fill("maja@");
+    await form.getByLabel("Message", { exact: true }).fill("Hi Stu");
+    await page.getByRole("button", { name: /send message/i }).click();
+    await expect(page.locator("[id$='-error']")).toHaveCount(2);
+    await page.mouse.move(0, 0);
+    await page.screenshot({
+      path: `test-results/screenshots/contact-${width}-errors${reducedMotion ? "-reduced" : ""}.png`,
+      fullPage: true,
+    });
+  });
+
+  test(`screenshot: /contact at ${width}px, sent`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/contact");
+    await expect(page.locator('input[name="startedAt"]')).not.toHaveValue("");
+    const form = page.getByRole("form", { name: "Contact" });
+    await form.getByLabel("Name", { exact: true }).fill("Maja Lind");
+    await form.getByLabel("Email", { exact: true }).fill("maja@studio.se");
+    await form
+      .getByLabel("Message", { exact: true })
+      .fill("Hi Stu, we're hiring a frontend developer in Malmö.");
+    await page
+      .locator('input[name="startedAt"]')
+      .evaluate((el: HTMLInputElement) => {
+        el.value = String(Date.now() - 60_000);
+      });
+    await page.getByRole("button", { name: /send message/i }).click();
+    const panel = page.getByRole("status").filter({ hasText: "Message sent" });
+    await expect(panel).toHaveAttribute("data-dry-run", "");
+    // The action runs in a transition, so the page cross-fades (200ms).
+    await page.waitForTimeout(400);
+    await page.screenshot({
+      path: `test-results/screenshots/contact-${width}-sent${reducedMotion ? "-reduced" : ""}.png`,
+      fullPage: true,
     });
   });
 }

@@ -25,6 +25,9 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     timeout: 180_000,
     reuseExistingServer: !process.env.CI,
+    // The contact form validates and checks for spam, then sends nothing.
+    // A reused server won't have this: e2e/contact.spec.ts checks for it.
+    env: { CONTACT_DRY_RUN: "1" },
   },
   projects: [
     { name: "e2e", use: browser, testIgnore: /screenshots/ },
