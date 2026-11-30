@@ -14,13 +14,13 @@ Current intent only: one line per plan, no implementation detail. Details belong
 - [✅] 04 Project index: dark gradient stage, rows, title fade, preview images, mobile behaviour
 - [✅] 05 Case study template
 - [✅] 05b Blog list and post template
-- [ ] 06 Contact form: validation, spam protection, Resend
+- [✅] 06 Contact form: validation, spam protection, Resend
 
 ## M3 · Launch — shippable: v1
 
 - [ ] 07 About, Now and CV download (Sinolabs experience and reference prominent)
 - [ ] 08 SEO audit
-- [ ] 09 Close-out: Lighthouse budgets, accessibility audit, domain, launch
+- [ ] 09 Close-out: Lighthouse budgets, accessibility audit, domain (site + verified Resend sender; contact mail lands in spam until then), launch
 
 ## Later
 
