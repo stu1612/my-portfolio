@@ -69,8 +69,9 @@ describe("content queries (production)", () => {
     // portfolio.mdx is still a draft; probell and sundet are published.
     expect(getCaseStudy("portfolio")).toBeUndefined();
     expect(getCaseStudy("probell")?.slug).toBe("probell");
-    expect(getNow()).toBeUndefined();
-    // about.mdx is published (draft: false), so it stays in production.
+    // now.mdx and about.mdx are published (draft: false), so they stay in
+    // production. (portfolio.mdx above covers a draft being left out.)
+    expect(getNow()?.draft).toBe(false);
     expect(getAbout()?.draft).toBe(false);
   });
 });

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 type ArticleHeaderProps = {
-  kicker: string;
+  kicker: ReactNode;
   title: string;
   deck: string;
   /** What sits under the deck: case study facts, a post's tags line. */

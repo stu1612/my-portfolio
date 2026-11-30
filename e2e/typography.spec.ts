@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-// The homepage is the project index now (plan 04); the shared placeholder
-// page lives on /about, /blog, /now and /contact.
-test.describe("typography on the placeholder page", () => {
+// The homepage is the project index (plan 04), so the light-page type is
+// checked on /about (plan 07 replaced the shared placeholder page).
+test.describe("typography on a light page", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/about");
     await page.evaluate(() => document.fonts.ready);
@@ -32,8 +32,8 @@ test.describe("typography on the placeholder page", () => {
 
   test("meta line is tracked uppercase Plex Mono 500", async ({ page }) => {
     const style = await page
-      .locator("main:visible")
-      .getByText("Coming soon")
+      .locator("main:visible header")
+      .getByText("About · Lund, Sweden")
       .evaluate((el) => {
         const s = getComputedStyle(el);
         return {
