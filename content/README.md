@@ -2,11 +2,12 @@
 
 Everything on the site that you write lives here, as MDX files: frontmatter between `---` lines, then the text.
 
-| What         | Where                         | Becomes            |
-| ------------ | ----------------------------- | ------------------ |
-| Case studies | `content/case-studies/*.mdx`  | `/work/<filename>` |
-| Blog posts   | `content/blog/*.mdx`          | `/blog/<filename>` |
-| Now          | `content/now.mdx` (exactly 1) | `/now`             |
+| What         | Where                           | Becomes            |
+| ------------ | ------------------------------- | ------------------ |
+| Case studies | `content/case-studies/*.mdx`    | `/work/<filename>` |
+| Blog posts   | `content/blog/*.mdx`            | `/blog/<filename>` |
+| Now          | `content/now.mdx` (exactly 1)   | `/now`             |
+| About        | `content/about.mdx` (exactly 1) | `/about`           |
 
 The file name is the slug: `content/blog/why-i-validate.mdx` is `/blog/why-i-validate`. Use lowercase words and dashes.
 
@@ -61,6 +62,40 @@ updated: 2026-11-24 # YYYY-MM-DD
 draft: false
 ---
 ```
+
+## About
+
+The body is the prose on `/about` (about 200 words; start with paragraphs, no headings needed). The frontmatter holds the rest:
+
+```yaml
+---
+intro: Web developer in Lund, building from the frontend down into the backend. # the line under "About", max 160 characters
+experience: # 1 to 4 entries, shown in this order
+  - title: Frontend Developer Intern — Sinolabs, Copenhagen
+    when: Mar 2023 – Aug 2023 # free text: write it exactly as on LinkedIn and the CV
+    note: Built and shipped a Vue 3 web application in a startup team. # optional
+  - title: Freelance Web Developer
+    when: 2025 – present
+    note: Client sites including Probell Nutrition.
+    link: # optional; a site path, shown as "Case study →"
+      href: /work/probell
+      label: Case study
+testimonial: # optional; leave it out and the section isn't shown
+  quote: Exact wording, with permission.
+  name: Jesper Surname
+  role: CEO
+  company: Sinolabs
+draft: false
+---
+```
+
+Rules for this page:
+
+- Experience is short on purpose: the full history is in the CV. No hospitality roles here; the prose covers it.
+- A testimonial only with the person's exact wording and their OK. Never write one for them.
+- Every link in the prose points to a published page. Remove a link rather than ship a dead one.
+
+The CV itself is not in this file. It's `public/cv/stu-bolderson-cv.pdf`, and its path and "Updated" month are in `src/lib/site.ts` (`site.cv`). To update it, replace the PDF and change the month. The size shown next to the button is read from the file, and the build fails if the file is missing.
 
 ## Writing the body
 

@@ -11,6 +11,7 @@ import {
 } from "./src/lib/content/derive";
 import { compileBody } from "./src/lib/content/mdx/compile";
 import {
+  aboutSchema,
   caseStudySchema,
   nowSchema,
   postSchema,
@@ -68,4 +69,22 @@ const now = defineCollection({
   },
 });
 
-export default defineConfig({ content: [caseStudies, posts, now] });
+const about = defineCollection({
+  name: "about",
+  directory: "content",
+  include: "about.mdx",
+  schema: aboutSchema.extend({ content: z.string() }),
+  transform: async ({ content, ...data }) => ({
+    ...data,
+    slug: "about",
+    url: urlFor("about"),
+    readingMinutes: readingMinutes(content),
+    code: await compileBody(content),
+  }),
+  // Exactly one About file: a missing or duplicate file fails the build.
+  onSuccess: (docs) => {
+    assertSingle(docs, "about");
+  },
+});
+
+export default defineConfig({ content: [caseStudies, posts, now, about] });

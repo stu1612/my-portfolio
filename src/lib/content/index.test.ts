@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { loadMdx } from "./mdx/load";
 import {
+  getAbout,
   getCaseStudies,
   getCaseStudy,
   getNow,
@@ -53,6 +54,12 @@ describe("content queries (outside production)", () => {
   it("returns the single Now entry", () => {
     expect(getNow()).toMatchObject({ slug: "now", url: "/now" });
   });
+
+  it("returns the single About entry, with Sinolabs first", () => {
+    const about = getAbout();
+    expect(about).toMatchObject({ slug: "about", url: "/about" });
+    expect(about!.experience[0].title).toContain("Sinolabs");
+  });
 });
 
 describe("content queries (production)", () => {
@@ -63,6 +70,8 @@ describe("content queries (production)", () => {
     expect(getCaseStudy("portfolio")).toBeUndefined();
     expect(getCaseStudy("probell")?.slug).toBe("probell");
     expect(getNow()).toBeUndefined();
+    // about.mdx is published (draft: false), so it stays in production.
+    expect(getAbout()?.draft).toBe(false);
   });
 });
 

@@ -46,6 +46,39 @@ export const nowSchema = z.strictObject({
   draft,
 });
 
+// About (plan 07). The body is the prose; frontmatter holds the structured
+// parts. `when` is free text so dates match LinkedIn and the CV exactly.
+const experienceEntry = z.strictObject({
+  title: z.string().min(1),
+  when: z.string().min(1),
+  note: z.string().min(1).optional(),
+  // Internal links only (a case study, a post).
+  link: z
+    .strictObject({
+      href: z.string().regex(/^\//, "Use a site path starting with /"),
+      label: z.string().min(1),
+    })
+    .optional(),
+});
+
+export const aboutSchema = z.strictObject({
+  // The deck under "About", also the meta description.
+  intro: z.string().min(1).max(160),
+  // Short by design: detail belongs in the CV.
+  experience: z.array(experienceEntry).min(1).max(4),
+  // Only with exact, approved wording. Leave it out and no section renders.
+  testimonial: z
+    .strictObject({
+      quote: z.string().min(1),
+      name: z.string().min(1),
+      role: z.string().min(1),
+      company: z.string().min(1),
+    })
+    .optional(),
+  draft,
+});
+
 export type CaseStudyFrontmatter = z.infer<typeof caseStudySchema>;
 export type PostFrontmatter = z.infer<typeof postSchema>;
 export type NowFrontmatter = z.infer<typeof nowSchema>;
+export type AboutFrontmatter = z.infer<typeof aboutSchema>;
