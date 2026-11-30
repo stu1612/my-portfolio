@@ -288,10 +288,10 @@ Built as planned:
 
 - **Testimonial deferred:** waiting for Jesper's approval, so it's out of this plan. The slot stays empty and renders nothing; adding the quote later is a content change plus switching the e2e "no testimonial" check to assert the quote renders.
 - **768px gap:** kept as designed.
+- **No Swedish line.**
 
 **Pending for Stu**
 
-- Whether to add "Currently learning Swedish."
 - No `[TODO]` text reaches `main`.
 - Prose about 200 words or fewer, every claim one you'd defend in an interview.
 - The CV downloads correctly on your phone (desktop done).
