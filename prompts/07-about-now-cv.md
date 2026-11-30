@@ -233,4 +233,56 @@ Proposed. Stu edits AGENTS.md and the design system.
 
 ## Result
 
-Filled at close-out: what changed from the plan and why, test files changed (if any), and checks still pending for Stu.
+Built as planned:
+
+- **About:** an `about` collection with the spec's prose, Experience led by Sinolabs, and a testimonial slot that renders nothing without an approved quote.
+- **CV:** `site.cv` plus a build-time size check that fails the build when the PDF is missing. Below 1024px it's the full CV button; from 1024px, the floating icon. `/cv/*` is served with `noindex`.
+- **Contact and Now:** a CV link on Contact, and the Now page built from MDX. `PlaceholderPage` is deleted.
+
+**Changed from the plan, and why**
+
+- **Real content (step 5) skipped:** none was supplied yet. The CV is a 737-byte placeholder PDF made by a throwaway script, so labels read "737 B". The Experience dates are `[TODO]`, there's no testimonial, and `now.mdx` is placeholder text published so its tests run.
+- **The "missing CV fails the build" check moved from step 1 to step 2:** no page called `cvFile()` until the About page existed. Confirmed in step 2: the build stops on `/about` with `CV file not found: public/cv/stu-bolderson-cv.pdf`.
+- **`ArticleHeader`'s `kicker` is now `ReactNode`** (was `string`), so the Now kicker can hold a `<time>`. Existing callers are unchanged.
+- **`buttonClasses` holds only the button's look** (no display or alignment). `Button` adds `inline-flex justify-self-start` itself and renders as before. The CV link adds full width below 720px.
+- **The About ending is a plain "Get in touch →" link**, not `ArticleEnd`, to match the mockup's end block.
+- **The `ViewTransition` risk didn't happen:** the fixed icon stays in place while scrolling (e2e checks it at 1024 and 1440px).
+
+**Test files changed**
+
+- New:
+  - `e2e/about.spec.ts`: header, Experience order and links, no testimonial, PDF headers, one CV link at 4 widths, full-width button at 375px, side by side at 768px, a fixed and clear icon at 1024/1440px, hover/focus parity for both links.
+  - `e2e/now.spec.ts`, `src/lib/cv.test.ts`, `src/features/about/testimonial.test.tsx`.
+- Extended:
+  - `src/lib/content/schemas.test.ts`: `aboutSchema`.
+  - `e2e/contact.spec.ts`: the CV link matches About's.
+  - `e2e/screenshots.spec.ts`: About at 1024px, and both CV links focused.
+- Changed:
+  - `src/lib/content/index.test.ts`: added `getAbout()` cases. The production check that `getNow()` is undefined became "Now is published", because this plan publishes `now.mdx`. Leaving drafts out of production is still tested through `portfolio.mdx`.
+  - `e2e/typography.spec.ts`: the meta-line check targeted the placeholder's "Coming soon", which this plan deletes. Same four assertions, now on About's kicker (also `type-meta`). The plan's Risks hadn't listed this.
+
+**Checks run:** typecheck, lint, 255 unit tests, `npm run build` (About, Now and Contact static), e2e and axe 193 of 193 on a fresh server, 69 screenshots, and About, Now and Contact again with reduced motion (27).
+
+**Screenshots against `about.html`** (`docs/designs/07-about-375.png`, `-1440.png`)
+
+- Matches at 375, 768, 1024 and 1440px: header, prose, Experience (stacked below 720px, dates right from 720px), the end block, and the floating icon from 1024px.
+- Expected differences:
+  - No testimonial: the frontmatter has none.
+  - CV size and month are real values from the placeholder file.
+  - The header uses the real navbar, not the mockup's stand-in.
+- At 768px "Get in touch" sits about 130px right of the CV button: the meta line under the button sets the column width. The mockup does the same, so it's left as designed.
+- `→` draws long: the known mono `latin` subset issue from plan 06, not this plan's files.
+- At the bottom of the page, the floating icon sits over the right end of the footer's hairline (the footer text is left, so nothing is covered). Same in the mockup.
+- With reduced motion, focus and hover still turn the CV link accent; the arrow doesn't move.
+
+**Pending for Stu**
+
+- Experience dates as on LinkedIn and the CV, plus the diploma year.
+- Jesper's exact quote, surname and OK. Adding it makes the e2e "no testimonial" check wrong: change it to assert the quote renders.
+- The real CV at `public/cv/stu-bolderson-cv.pdf` (text-selectable, under about 500 KB, "References available on request"), and `site.cv.updated` set to its month.
+- Whether to add "Currently learning Swedish."
+- Write `now.mdx`, and set its `updated` date.
+- No `[TODO]` text reaches `main`.
+- Prose about 200 words or fewer, every claim one you'd defend in an interview.
+- The CV downloads correctly on your phone and on desktop.
+- The 768px gap between the CV button and "Get in touch": keep it, or say if you want it tighter.
