@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArticleHeader } from "@/components/ui/article-header";
 import { ContactForm } from "@/features/contact/contact-form";
+import { cvFile } from "@/lib/cv";
 import { site } from "@/lib/site";
 
 // Placeholder copy for Stu to rewrite.
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const cv = cvFile();
   return (
     <div className="px-4 min-[720px]:px-8">
       <ArticleHeader
@@ -31,7 +33,15 @@ export default function ContactPage() {
         >
           {site.email}
         </a>{" "}
-        directly.
+        directly, or{" "}
+        <a
+          href={cv.href}
+          download
+          className="text-accent focus-ring underline underline-offset-3"
+        >
+          download my CV
+        </a>{" "}
+        (PDF · {cv.size}).
       </p>
     </div>
   );
