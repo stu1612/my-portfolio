@@ -275,14 +275,23 @@ Built as planned:
 - At the bottom of the page, the floating icon sits over the right end of the footer's hairline (the footer text is left, so nothing is covered). Same in the mockup.
 - With reduced motion, focus and hover still turn the CV link accent; the arrow doesn't move.
 
+**Real content, added after close-out** (`bc71ebc`)
+
+- Stu supplied the CV (`public/cv/Stuart_Bolderson_CV.pdf`; `site.cv.href` updated), four Experience entries with dates (Novare Potential added), and the Now text (`updated: 2026-11-30`).
+- Test files changed to match the new content, same assertions otherwise:
+  - `e2e/about.spec.ts`: 4 Experience entries (was 3); the CV href is the new filename.
+  - `e2e/now.spec.ts`: the updated date is 30 Nov 2026; the body check looks for "building a restaurant costing app".
+  - `src/lib/content/index.test.ts`: the `loadMdx` check looks for the same Now heading.
+- Checks: typecheck, lint, 255 unit tests, e2e and axe 193 of 193 on a fresh server.
+
+**Decided by Stu**
+
+- **Testimonial deferred:** waiting for Jesper's approval, so it's out of this plan. The slot stays empty and renders nothing; adding the quote later is a content change plus switching the e2e "no testimonial" check to assert the quote renders.
+- **768px gap:** kept as designed.
+
 **Pending for Stu**
 
-- Experience dates as on LinkedIn and the CV, plus the diploma year.
-- Jesper's exact quote, surname and OK. Adding it makes the e2e "no testimonial" check wrong: change it to assert the quote renders.
-- The real CV at `public/cv/stu-bolderson-cv.pdf` (text-selectable, under about 500 KB, "References available on request"), and `site.cv.updated` set to its month.
 - Whether to add "Currently learning Swedish."
-- Write `now.mdx`, and set its `updated` date.
 - No `[TODO]` text reaches `main`.
 - Prose about 200 words or fewer, every claim one you'd defend in an interview.
-- The CV downloads correctly on your phone and on desktop.
-- The 768px gap between the CV button and "Get in touch": keep it, or say if you want it tighter.
+- The CV downloads correctly on your phone (desktop done).
