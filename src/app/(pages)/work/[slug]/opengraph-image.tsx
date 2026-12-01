@@ -19,5 +19,8 @@ export default async function Image({
 }) {
   const entry = getCaseStudy((await params).slug);
   if (!entry) notFound();
-  return ogImage({ kicker: `Case study · ${entry.client}`, title: entry.title });
+  return ogImage({
+    kicker: `Case study · ${entry.client}`,
+    title: entry.title,
+  });
 }

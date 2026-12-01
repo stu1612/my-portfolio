@@ -132,3 +132,37 @@ test.describe("Open Graph cards", () => {
     );
   });
 });
+
+test.describe("structured data", () => {
+  const jsonLd = async (page: Page) =>
+    (
+      await page.locator('script[type="application/ld+json"]').allTextContents()
+    ).map((text) => JSON.parse(text) as Record<string, unknown>);
+
+  for (const route of ["/", "/about"]) {
+    test(`${route} has Person`, async ({ page }) => {
+      await page.goto(route);
+      const [person, ...rest] = await jsonLd(page);
+      expect(rest).toEqual([]);
+      expect(person).toMatchObject({
+        "@type": "Person",
+        name: "Stu Bolderson",
+      });
+    });
+  }
+
+  for (const route of routes.filter((r) => r.startsWith("/blog/"))) {
+    test(`${route} has BlogPosting`, async ({ page }) => {
+      await page.goto(route);
+      const [post, ...rest] = await jsonLd(page);
+      expect(rest).toEqual([]);
+      expect(post).toMatchObject({ "@type": "BlogPosting" });
+      expect(new URL(post.url as string).pathname).toBe(route);
+    });
+  }
+
+  test("case studies have none", async ({ page }) => {
+    await page.goto("/work/probell");
+    expect(await jsonLd(page)).toEqual([]);
+  });
+});
