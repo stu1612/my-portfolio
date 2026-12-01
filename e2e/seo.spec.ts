@@ -58,6 +58,14 @@ test.describe("metadata on every route", () => {
     expect(new Set(titles).size).toBe(routes.length);
     expect(new Set(descriptions).size).toBe(routes.length);
   });
+
+  test("a case study's title is its own title, not the client", async ({
+    page,
+  }) => {
+    // Self-initiated work has no client name to show (audit, plan 08b).
+    await page.goto("/work/portfolio");
+    await expect(page).toHaveTitle("Developer Portfolio · Stu Bolderson");
+  });
 });
 
 test("a not-found page is noindex and has no canonical", async ({ page }) => {

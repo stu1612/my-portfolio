@@ -29,8 +29,9 @@ export async function generateMetadata({
 }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const entry = find((await params).slug);
   if (!entry) return {};
+  // The title, not the client: self-initiated work has no client name.
   return pageMetadata({
-    title: entry.client,
+    title: entry.title,
     description: entry.summary,
     path: entry.url,
     ownCard: true,
