@@ -107,4 +107,37 @@ Check: unit tests, build and e2e pass, and `package.json` is unchanged. Commit: 
 
 ## Result
 
-Filled at close-out.
+Built as planned in two steps (`d66c37e` content, `d40d9fe` favicon). No new dependencies, and `package.json` is unchanged.
+
+**Changes from the plan, and why**
+
+- **Two existing tests followed the content (approved by Stu during the build).** Step 1's e2e check failed on Stu's content edits, not on code. The Probell header test expected the old summary and stack order. The Sundet "no live site link" test had lost its subject, because Sundet now has a `liveUrl` and no published case study is left without one. The Probell strings were updated, and the no-liveUrl check moved to a component unit test, so it no longer depends on content.
+- **No override needed for icon order.** Next already outputs the ICO (`sizes="32x32"`) before the SVG, which is the order brief §3 asks for, so `metadata.icons` wasn't added.
+- **Apple icon corners checked.** The top-left pixel of `apple-icon.png`, `icon-192.png` and `icon-512.png` is opaque `#15131a`. No re-export needed.
+- **No real Chrome tab screenshot.** Headless Chrome has no tab bar. Instead, `test-results/favicon/tab-preview.png` renders the SVG and ICO at 16, 32 and 64 px in mock light and dark tabs. The S is legible at 16 px on both. The real-tab check stays with Stu.
+
+**Test files changed**
+
+- `e2e/case-study.spec.ts`: the Probell summary and stack strings were updated, and the "no live site link without a liveUrl" test was removed (moved to a unit test).
+- `src/features/case-study/case-study-header.test.tsx`: new. No link without `liveUrl`, and a link with it.
+- `src/features/seo/theme-color.test.ts`: new. Token mapping, reading the real file, and the error when a token is missing.
+- `e2e/favicon.spec.ts`: new. Icon and manifest responses, links appearing once on `/` and `/about`, the manifest's shape and colours, and `theme-color` per route.
+
+**Checks run at close-out:** typecheck, lint, 260 unit tests, and 197 e2e tests including axe, all on a fresh server: all pass. Screenshots: 69 at 375, 768 and 1440px (plus menu and reduced-motion variants): all pass.
+
+**Screenshot differences.** The layout is unchanged against plan 05's case study reference and the homepage. These differences come only from content:
+
+- `/work/sundet` now shows LIVE SITE ↗, and its kicker is long: "CASE STUDY · SELF-INITIATED (BUILT FOR A LOCAL CLUB IN SKÅNE) · 2026".
+- **Finding:** the "Next project" link at the end of `/work/probell` shows Sundet's `client` as its title, "Self-initiated (built for a local club in Skåne) →". Plan 08b's titles also use `client`, so the browser tab and search result would read "Self-initiated (built for a local club in Skåne) · Stu Bolderson". Suggested fix (content, for Stu): `client: Sundet Basketball`. "Self-initiated" is already in `role`.
+- Sundet's two TODO lines are visible (known, on the roadmap's Later list).
+- `probell.jpg` is still 2.04:1, so the 16:9 frame crops its right edge (known, from the earlier image review).
+
+**Lighthouse CI:** not run. AGENTS.md says "from plan 08", but no Lighthouse CI is set up yet. The roadmap now puts the budgets in plan 09.
+
+**Pending for Stu**
+
+- The gradient "S" in Chrome, Firefox and Safari tabs, in light and dark browser themes.
+- iOS "Add to Home Screen": no white or black corners.
+- DevTools › Application › Manifest: both icons, no warnings.
+- Safari's toolbar is dark on `/` and light on the reading pages.
+- Decide on Sundet's `client` value before plan 08b (see the finding above).
