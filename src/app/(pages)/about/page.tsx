@@ -6,17 +6,22 @@ import { CvFloat } from "@/features/about/cv-float";
 import { CvLink } from "@/features/about/cv-link";
 import { Experience } from "@/features/about/experience";
 import { Testimonial } from "@/features/about/testimonial";
+import { personJsonLd } from "@/features/seo/json-ld";
+import { JsonLd } from "@/features/seo/json-ld-script";
+import { pageMetadata } from "@/features/seo/metadata";
 import { getAbout } from "@/lib/content";
 import { Mdx } from "@/lib/content/mdx/mdx";
 import { cvFile } from "@/lib/cv";
-import { site } from "@/lib/site";
+import { site, siteUrl } from "@/lib/site";
 
 export function generateMetadata(): Metadata {
   const about = getAbout();
-  return {
-    title: "About · Stu Bolderson",
-    description: about?.intro,
-  };
+  if (!about) return {};
+  return pageMetadata({
+    title: "About",
+    description: about.intro,
+    path: "/about",
+  });
 }
 
 export default function AboutPage() {
@@ -27,6 +32,7 @@ export default function AboutPage() {
 
   return (
     <div className="px-4 min-[720px]:px-8">
+      <JsonLd data={personJsonLd(siteUrl)} />
       <ArticleHeader
         kicker={`About · ${site.locationLong}`}
         title="About"

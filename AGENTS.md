@@ -21,12 +21,13 @@ Scripts are added in plan 00. Until then, only the first four exist.
 - Styles: `src/styles/tokens.css` imported by `src/app/globals.css`. No other global CSS.
 - Never edit `.next/`, `node_modules/` or generated files.
 - Icons use Next's file conventions in src/app/ (favicon.ico, icon.svg, apple-icon.png); manifest icons live in public/icons/ and the manifest is src/app/manifest.ts. theme-color is set per route group from tokens.
+- Page metadata goes through pageMetadata() in src/features/seo/; the canonical origin is siteUrl in src/lib/site.ts. New routes add themselves to e2e/routes.ts, and the sitemap test checks the two match. Routes with their own opengraph-image pass ownCard: true.
 
 ## Who owns what
 
 - **Hosting:** Vercel (Hobby, personal use only). No other host.
 - **Styling:** Tailwind v4 and `tokens.css`. No CSS-in-JS, no component libraries, no animation libraries.
-- **Fonts:** Archivo (variable, width and weight axes) and IBM Plex Mono, both via `next/font/google`. No other families.
+- Fonts: Archivo (variable, width and weight axes) and IBM Plex Mono, both via next/font/google for pages. Open Graph cards read static TTFs of the same two families from src/features/seo/fonts/. No other families.
 - **Content:** MDX in the repo with typed collections for case studies, blog and Now. The collections tool is chosen in plan 03. No CMS.
 - **Contact email:** Resend, called from a server action. Validation with Zod, shared by client and server. Added in plan 06.
 - **Analytics and AI:** none in v1.
