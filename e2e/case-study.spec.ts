@@ -160,6 +160,9 @@ test.describe("ending", () => {
     await expect(next()).toHaveAttribute("href", "/work/sundet");
 
     await page.goto("/work/sundet");
+    await expect(next()).toHaveAttribute("href", "/work/portfolio");
+
+    await page.goto("/work/portfolio");
     await expect(next()).toHaveAttribute("href", "/work/probell");
   });
 
