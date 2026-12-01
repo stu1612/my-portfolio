@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArticleEnd } from "@/components/ui/article-end";
 import { formatDate } from "@/features/blog/format";
 import { PostHeader } from "@/features/blog/post-header";
+import { pageMetadata } from "@/features/seo/metadata";
 import {
   EMPTY_SLUG,
   getPost,
@@ -28,10 +29,14 @@ export async function generateMetadata({
 }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const post = find((await params).slug);
   if (!post) return {};
-  return {
-    title: `${post.title} · Stu Bolderson`,
+  return pageMetadata({
+    title: post.title,
     description: post.description,
-  };
+    path: post.url,
+    type: "article",
+    published: post.published,
+    updated: post.updated,
+  });
 }
 
 export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {

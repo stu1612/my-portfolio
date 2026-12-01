@@ -1,18 +1,18 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleHeader } from "@/components/ui/article-header";
 import { listKicker } from "@/features/blog/format";
 import { PostList } from "@/features/blog/post-list";
+import { pageMetadata } from "@/features/seo/metadata";
 import { getPosts } from "@/lib/content";
 
-// Placeholder copy for Stu to rewrite.
 const DECK =
-  "Notes from building for the web: the decisions, the mistakes and what I'd do again.";
+  "How I build for the web: plans written before code, working with an AI agent, and the decisions behind each feature.";
 
-export const metadata: Metadata = {
-  title: "Blog · Stu Bolderson",
+export const metadata = pageMetadata({
+  title: "Blog",
   description: DECK,
-};
+  path: "/blog",
+});
 
 export default function BlogPage() {
   const posts = getPosts();

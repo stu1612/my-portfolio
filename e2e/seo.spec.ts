@@ -1,0 +1,73 @@
+import { expect, test, type Page } from "@playwright/test";
+import { routes } from "./routes";
+
+// SEO metadata for every route (plan 08b). Run on a fresh server: a reused
+// dev server can repeat meta tags on not-found pages.
+
+const meta = (page: Page, property: string) =>
+  page.locator(`meta[property="${property}"]`);
+
+test.describe("metadata on every route", () => {
+  for (const route of routes) {
+    test(`${route}: title, description, canonical and Open Graph`, async ({
+      page,
+    }) => {
+      await page.goto(route);
+
+      const title = await page.title();
+      if (route === "/") {
+        expect(title).toBe(
+          "Stu Bolderson · Full-stack developer, Copenhagen / Skåne",
+        );
+      } else {
+        expect(title).toMatch(/. · Stu Bolderson$/);
+      }
+
+      const description = await page
+        .locator('meta[name="description"]')
+        .getAttribute("content");
+      expect(description?.length).toBeGreaterThanOrEqual(50);
+      expect(description?.length).toBeLessThanOrEqual(160);
+
+      const canonical = page.locator('link[rel="canonical"]');
+      await expect(canonical).toHaveCount(1);
+      const href = (await canonical.getAttribute("href"))!;
+      expect(href).toMatch(/^https?:\/\//);
+      expect(new URL(href).pathname).toBe(route);
+
+      for (const property of ["og:title", "og:description", "og:url"]) {
+        await expect(meta(page, property)).toHaveCount(1);
+        expect(await meta(page, property).getAttribute("content")).toBeTruthy();
+      }
+      expect(await meta(page, "og:url").getAttribute("content")).toBe(href);
+    });
+  }
+
+  test("titles and descriptions are unique across routes", async ({ page }) => {
+    const titles: string[] = [];
+    const descriptions: string[] = [];
+    for (const route of routes) {
+      await page.goto(route);
+      titles.push(await page.title());
+      descriptions.push(
+        (await page
+          .locator('meta[name="description"]')
+          .getAttribute("content"))!,
+      );
+    }
+    expect(new Set(titles).size).toBe(routes.length);
+    expect(new Set(descriptions).size).toBe(routes.length);
+  });
+});
+
+test("a not-found page is noindex and has no canonical", async ({ page }) => {
+  await page.goto("/blog/nope");
+  // A later visit to the same server can repeat the robots tag (plan 06
+  // Result), so check every copy rather than expecting exactly one.
+  const robots = await page
+    .locator('meta[name="robots"]')
+    .evaluateAll((els) => els.map((el) => el.getAttribute("content")));
+  expect(robots.length).toBeGreaterThan(0);
+  for (const content of robots) expect(content).toMatch(/noindex/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+});

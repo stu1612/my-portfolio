@@ -1,18 +1,19 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleEnd } from "@/components/ui/article-end";
 import { ArticleHeader } from "@/components/ui/article-header";
 import { formatDate } from "@/features/blog/format";
+import { pageMetadata } from "@/features/seo/metadata";
 import { getNow } from "@/lib/content";
 import { Mdx } from "@/lib/content/mdx/mdx";
 
 const DECK =
   "What I'm working on, learning and looking for. A now page, after nownownow.com.";
 
-export const metadata: Metadata = {
-  title: "Now · Stu Bolderson",
+export const metadata = pageMetadata({
+  title: "Now",
   description: DECK,
-};
+  path: "/now",
+});
 
 export default function NowPage() {
   // A draft now.mdx is left out of production: the page is not found.

@@ -1,4 +1,11 @@
 import { ProjectIndex } from "@/features/project-index/project-index";
+import { pageMetadata, SITE_DESCRIPTION } from "@/features/seo/metadata";
+
+// No title: the homepage keeps the root default, without the template.
+export const metadata = pageMetadata({
+  description: SITE_DESCRIPTION,
+  path: "/",
+});
 
 export default function Home() {
   return (
