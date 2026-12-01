@@ -1,6 +1,6 @@
 # 08 · Content and favicon
 
-Status: built
+Status: verified
 
 <!-- One value only: draft → approved (Stu) → built (agent, all agent-run checks pass) → verified (Stu, human checks pass).
      The plan-gate hook reads this line: app code is blocked until it says approved. -->
@@ -128,7 +128,7 @@ Built as planned in two steps (`d66c37e` content, `d40d9fe` favicon). No new dep
 **Screenshot differences.** The layout is unchanged against plan 05's case study reference and the homepage. These differences come only from content:
 
 - `/work/sundet` now shows LIVE SITE ↗, and its kicker is long: "CASE STUDY · SELF-INITIATED (BUILT FOR A LOCAL CLUB IN SKÅNE) · 2026".
-- **Finding:** the "Next project" link at the end of `/work/probell` shows Sundet's `client` as its title, "Self-initiated (built for a local club in Skåne) →". Plan 08b's titles also use `client`, so the browser tab and search result would read "Self-initiated (built for a local club in Skåne) · Stu Bolderson". Suggested fix (content, for Stu): `client: Sundet Basketball`. "Self-initiated" is already in `role`.
+- **Finding:** the "Next project" link at the end of `/work/probell` shows Sundet's `client` as its title, "Self-initiated (built for a local club in Skåne) →". Plan 08b's titles also use `client`, so the browser tab and search result would read "Self-initiated (built for a local club in Skåne) · Stu Bolderson". **Fixed after close-out (Stu):** `client: Sundet Basketball`. "Self-initiated" stays in `role`.
 - Sundet's two TODO lines are visible (known, on the roadmap's Later list).
 - `probell.jpg` is still 2.04:1, so the 16:9 frame crops its right edge (known, from the earlier image review).
 
@@ -140,4 +140,3 @@ Built as planned in two steps (`d66c37e` content, `d40d9fe` favicon). No new dep
 - iOS "Add to Home Screen": no white or black corners.
 - DevTools › Application › Manifest: both icons, no warnings.
 - Safari's toolbar is dark on `/` and light on the reading pages.
-- Decide on Sundet's `client` value before plan 08b (see the finding above).
