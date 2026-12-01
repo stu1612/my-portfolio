@@ -1,6 +1,6 @@
 # 08b · SEO audit
 
-Status: draft
+Status: approved
 
 <!-- One value only: draft → approved (Stu) → built (agent, all agent-run checks pass) → verified (Stu, human checks pass).
      The plan-gate hook reads this line: app code is blocked until it says approved. -->
@@ -62,7 +62,7 @@ Model: Sonnet. The APIs are well documented and the steps are fully specified. T
 **Site URL** (`src/lib/site.ts`):
 
 ```ts
-export function resolveSiteUrl(env = process.env): URL // SITE_URL ?? https://VERCEL_PROJECT_PRODUCTION_URL ?? http://localhost:3000
+export function resolveSiteUrl(env = process.env): URL; // SITE_URL ?? https://VERCEL_PROJECT_PRODUCTION_URL ?? http://localhost:3000
 export const siteUrl = resolveSiteUrl();
 ```
 
@@ -80,7 +80,7 @@ It returns `title`, `description` and `alternates.canonical: path`, plus a full 
 
 **Sitemap** (`src/app/sitemap.ts`): use a pure `sitemapEntries({ caseStudies, posts, now })` in `src/features/seo/sitemap.ts`. It lists the static routes (`/`, `/about`, `/blog`, `/now`, `/contact`) plus every published case study and post, with drafts excluded because the getters already drop them. `lastModified` comes from the content dates: a post's `updated ?? published`, Now's `updated`, and `/blog` from the newest post. Routes with no date (`/`, `/about`, `/contact`, case studies) get no `lastModified`, because a fake "today" is worse than none. No `priority` or `changeFrequency`: Google ignores both.
 
-**Robots** (`src/app/robots.ts`): `rules: { userAgent: "*", allow: "/" }`, `sitemap: new URL("/sitemap.xml", siteUrl)`. `/cv/` keeps its `X-Robots-Tag` header and is *not* disallowed in robots.txt: a disallowed URL can still be indexed from links, and `noindex` only works if crawlers can fetch the file.
+**Robots** (`src/app/robots.ts`): `rules: { userAgent: "*", allow: "/" }`, `sitemap: new URL("/sitemap.xml", siteUrl)`. `/cv/` keeps its `X-Robots-Tag` header and is _not_ disallowed in robots.txt: a disallowed URL can still be indexed from links, and `noindex` only works if crawlers can fetch the file.
 
 **OG images:**
 
