@@ -10,6 +10,7 @@ export const routes = [
   "/contact",
   "/work/probell",
   "/work/sundet",
+  "/work/portfolio",
 ];
 
 // Routes in the (pages) group, rendered in the light theme.

@@ -51,6 +51,7 @@ test.describe("stage", () => {
 const published = [
   { slug: "probell", name: "PROBELL" },
   { slug: "sundet", name: "SUNDET" },
+  { slug: "portfolio", name: "PORTFOLIO" },
 ];
 
 const list = (page: Page) => page.locator("[data-index-list]:visible");
