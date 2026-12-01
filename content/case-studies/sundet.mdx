@@ -1,18 +1,103 @@
 ---
-title: TODO
+title: Sundet Basketball
 displayName: SUNDET
-summary: TODO the problem, in one sentence
-client: TODO
-role: TODO
+summary: A multi-team basketball club's non-responsive site was too hard for volunteers to keep current, so parents couldn't find when and where to turn up.
+client: Sundet Basketball
+role: Design and development (self-initiated)
 year: 2026
 stack:
-  - Astro.js
+  - Astro
   - TypeScript
+  - Hygraph
+  - GraphQL
+  - Tailwind CSS
 order: 2
 preview:
   src: /previews/sundet.jpg
   alt: "Sundet Basketball news page: a grid of club news cards with photos"
+liveUrl: https://sundet-basket.vercel.app/
 draft: false
 ---
 
-TODO: write the sundet case study.
+## The problem
+
+A Skåne basketball club with a men's, women's and youth section was running its site on a drag-and-drop builder. It wasn't responsive, it looked dated, and keeping fixtures, training times and news current meant fighting the editor. For a club, the site has one core job: tell a parent or player when and where to turn up.
+
+I rebuilt it from scratch as an unsolicited proposal to the club. The review is still pending, so the version shown here is a neutral demo, **Sundet Basketball**, with a fictional name, crest and sample content. The architecture, UI and CMS model are identical to the real build.
+
+## Constraints
+
+- Volunteers would maintain the content, so editing had to be simple, and nothing in the CMS could break the layout.
+- Swedish first. The audience is local, so the site ships `lang="sv"` with Swedish routes and copy.
+- Some content goes stale fast. A match list that is wrong is worse than no match list.
+- Near-zero running cost: free tiers for hosting and CMS, and static pages so the CMS's read limits aren't hit on every visit.
+- Built solo, with AI tools as part of the workflow, so decisions had to be written down where both I and Claude Code could follow them.
+
+## What I built
+
+A seven-route static site in Astro and TypeScript (strict mode): home, one page per team, news with dynamic article pages, sponsors and contact. Content comes from Hygraph over GraphQL, typed end to end with graphql-codegen. Tailwind 4 handles styling, Resend powers the contact form, and Vercel hosts it.
+
+The content model has nine Hygraph models (teams, fixtures, results, training, players, news, sponsors, hero, team pages). Every model has an `isActive` toggle that controls visibility on the site, separate from Hygraph's own publish state.
+
+<Callout type="decision">
+  Chose Astro over Next.js. The site is content-heavy and almost entirely
+  static, so a React app framework would have added client JavaScript and
+  complexity with nothing to show for it.
+</Callout>
+
+All data logic lives in mapper files, never in components. Each piece of content goes raw data (RD) → mapper → view model (VM), and components only render VMs. Safety checks, derived values (such as whether a news card has a cover image) and formatting happen in one place.
+
+<Callout type="decision">
+  Two fetch functions, two failure strategies. Editorial content (news,
+  sponsors) uses `fetchWithFallback` and loads typed fallback data if Hygraph is
+  unreachable. Time-sensitive content (fixtures, training) uses `fetchOrFail`
+  and shows an error message with contact details instead. A stale match list
+  sends people to the wrong hall; an apology doesn't.
+</Callout>
+
+TODO: one line on how the demo is served. Does it run on a separate Hygraph project with Sundet sample content, or on the local fallback data? If it's the fallback data, say so plainly, and say what visitors see where fixtures and training would be.
+
+## What went wrong
+
+**Hygraph rate limits in development.** Mid-build, Hygraph started returning HTTP 429 (too many requests). Dev-server reloads were firing far more reads than real visitors would. Because pages are generated statically, production traffic never queries Hygraph per visit. That made it a development nuisance, not a production risk, but I checked which routes fetch at request time before I concluded that.
+
+<Callout type="wrong">
+  Pages visibly jumped on load. It looked like late CMS data, but the data is
+  baked in at build time. The real cause was `font-display: swap` inherited from
+  the font packages, which also loaded 19 `@font-face` rules for scripts the
+  site never uses. Replacing them with two Latin-only rules on `font-display:
+  optional`, plus preloading, removed the reflow.
+</Callout>
+
+**Browser translation mangled the team labels.** Chrome's translate turned the team tags "HERR" and "DAM" into "MR" and "WOMAN". English-speaking parents in the region would see the same thing, so labels and team names are marked `translate="no"`.
+
+## Decisions along the way
+
+- **Schema reconciled against the live CMS before building.** I compared every model field by field against the actual Hygraph config, not what I assumed I had set up, and recorded the result in a fallback reference table. It caught several fields marked required in my head but optional in the CMS.
+- **League affiliation redesigned twice.** It started as a reusable component, became its own model, and ended as plain fields on the team model, with a `showAffiliation` toggle on fixtures for the exceptions. The simplest shape won once real cases were mapped out.
+- **Static SEO, with one dynamic exception.** Every route has static metadata and JSON-LD except news articles, which build theirs from the article. No SEO fields in the CMS for volunteers to maintain.
+- **Mobile-first without duplicate components.** For the mobile redesign I rejected separate mobile and desktop components. That would have doubled every edit and the accessibility surface. Navigation is the one recorded exception, rendered from a single view model.
+
+<Callout type="decision">
+  Chose not to build SportsEvent structured data for fixtures. It would need
+  the team pages restructured to fetch once and share data with the `<head>`,
+  for an uncertain search benefit on amateur matches. The rule it would have
+  followed still stands: never emit structured data for content the page
+  isn't showing.
+</Callout>
+
+<Callout type="ai">
+  Claude Code built the site from short skill files covering data mapping,
+  GraphQL, SEO and accessibility. I wrote these as outcomes and constraints, not
+  step-by-step instructions, and reviewed every plan before it ran. That review
+  caught a derived value (`hasCoverImage`) being proposed as a CMS field, and
+  English route names on a Swedish site. I also turned down a suggestion to let
+  the agent pick its own UI design skills, because a specific design brief was
+  the better constraint.
+</Callout>
+
+## Outcome
+
+The demo is live at sundet-basket.vercel.app.
+
+TODO: Lighthouse mobile scores and accessibility audit results (WCAG 2.1 AA), with before and after if available.

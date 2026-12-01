@@ -1,15 +1,15 @@
 ---
 title: Probell Nutrition
 displayName: PROBELL
-summary: A Swedish supplement brand launching in the US needed a fast, credible storefront and lead capture that worked across regions.
+summary: A Swedish supplement brand entering the US needed a credible B2B site to win gym, retail and distributor partners, not a webshop for stock it didn't have yet.
 client: Probell Nutrition
 role: Design and development (freelance)
 year: 2026
 stack:
   - Astro
+  - TypeScript
   - Vercel
   - HubSpot
-  - TypeScript
 order: 1
 preview:
   src: /previews/probell.jpg
@@ -20,36 +20,47 @@ draft: false
 
 ## The problem
 
-Probell is a Sweden-based supplement brand with a distinctive kettlebell-shaped protein container, registered as a US company. It needed a site that looked credible to US buyers and distributors, loaded fast on phones, and captured leads reliably across regions.
+Probell is a Sweden-based supplement brand, registered as a Delaware LLC, built around a kettlebell-shaped protein tub. The original brief was a full ecommerce site with payments. But there was no confirmed product range, no sales history and no stock to sell. What the brand actually needed was a site that made it look credible to US gyms, retailers and distributors before launch, and turned that interest into leads.
 
 ## Constraints
 
-- A small brand with one decision-maker, so every choice had to be easy to explain and cheap to run.
-- Lead capture had to work for visitors in both Europe and the US.
-- The physical packaging already existed, so the site's brand had to match it.
+- Pre-revenue, with one decision-maker. Every choice had to be cheap to run and easy to explain.
+- Products and photography weren't final. The site had to launch with placeholders and take real assets later without rework.
+- The client is in Sweden and the buyers are in the US, so lead capture had to work from both.
+- The kettlebell packaging already existed. The site's design had to come from it, not compete with it.
 
 ## What I built
 
-A static site on Astro, deployed on Vercel, with HubSpot forms for lead capture. TODO: pages, content structure and design approach.
+A B2B brand and partnership site, not a store. It's a static Astro build with plain CSS custom properties and no UI framework, deployed on Vercel.
+
+- **Homepage** led by imagery and the product's shape, with products grouped by purpose ("Built for Strength", "Built for Endurance") rather than laid out as a catalogue grid.
+- **Product pages**: a `/supplements` index and dynamic `/supplements/[slug]` routes generated from one typed data file, so adding a SKU means editing data, not building a page.
+- **Three partner pages** (Sales Partner, Retailer, Distributor), each written for its own reader, with forms posting to HubSpot through one shared submission utility.
+- **A design system taken from the product**: the 20px global radius comes from the kettlebell's curve, with cream text on black and transparent product cut-outs.
 
 <Callout type="decision">
-  Kept the site static with Astro: it is content-first, ships almost no
-  JavaScript, and costs nothing to host.
+  Reframed the brief from ecommerce to a B2B partnership site. That removed
+  payments, consumer data and the GDPR overhead that comes with them, and
+  stopped the site promising stock that didn't exist yet.
 </Callout>
 
 ## What went wrong
 
-After launch, mobile performance dropped. The cause was images stored in `public/`, which Astro serves as-is, skipping its build-time optimisation.
+After launch, mobile performance dropped. Images referenced as string paths from `public/` are served as-is, so they skip Astro's build-time optimisation entirely: no resizing, no modern formats, no responsive sources. Moving them into `src/` and importing them as modules fixed it.
 
 <Callout type="wrong">
   Mobile scores regressed after launch. Images in `public/` bypassed Astro's
-  image pipeline; moving them into `src/` fixed it.
+  image pipeline. Moving them into `src/` fixed it. I now check mobile
+  Lighthouse after every batch of assets, not at the end.
 </Callout>
+
+The design direction also changed mid-build. I started with a dark, heavily decorated look (torn-ink SVG edges between sections) and reset to a cleaner layout once real photography showed the decoration was fighting the product. That cost rebuilding several sections.
 
 ## Decisions along the way
 
-- **Forms tested across regions.** HubSpot form submissions were verified from the US as well as Sweden, since the target market and the client sat on different continents.
-- **Stale social links removed.** Icons pointing at inactive accounts were taken off, framed to the client as a credibility and SEO issue.
+- **Forms built and tested for two regions.** The HubSpot account sits in the EU data centre, so submissions go to the `eu1` endpoint, not the US default. HubSpot's built-in CAPTCHA rejects raw API submissions, so the forms use a honeypot field and a time-trap check instead. I verified submissions from both the US and Sweden.
+- **Partner pages qualify on different things.** The Sales Partner form asks "Why Probell?" instead of asking for experience, because conviction matters more than credentials. The Distributor page is deliberately minimal, since that relationship gets built in conversation.
+- **Stale social links removed.** Icons pointing at inactive accounts came off. I framed this to the client as a credibility and SEO issue.
 
 <Callout type="decision">
   Deferred a logo redesign: the existing mark is printed on the physical
@@ -57,10 +68,19 @@ After launch, mobile performance dropped. The cause was images stored in `public
 </Callout>
 
 <Callout type="ai">
-  TODO: one moment where an AI tool's output was accepted, corrected or rejected
-  on this project, and why.
+  I used Claude for strategy and specs and Claude Code for implementation. My
+  early specs spelled out implementation detail, and Claude Code followed them
+  so literally that the design came out rigid. I rewrote them to state only
+  decisions and constraints and left the implementation to the tool. The output
+  got better, and the specs got shorter.
 </Callout>
 
 ## Outcome
 
-The site is live at probellnutrition.com. TODO: results, client feedback, and what I'd do differently.
+The site has been live at probellnutrition.com since August, and all three partner forms deliver leads into HubSpot. It's now the base for Probell's pre-launch outreach ahead of the Arnold Sports Festival in March 2027.
+
+What I'd do differently:
+
+- **Fluid spacing from day one.** Fixed spacing tokens without `clamp()` are why mobile needed its own refinement pass.
+- **Lock the visual direction against real product photography** before building sections, not after.
+- **Treat client assets as a launch dependency.** Several product cards shipped as placeholders because per-SKU images arrived late.

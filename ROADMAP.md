@@ -19,14 +19,16 @@ Current intent only: one line per plan, no implementation detail. Details belong
 ## M3 · Launch — shippable: v1
 
 - [✅] 07 About, Now and CV download (Sinolabs experience and reference prominent)
-- [ ] 08 SEO audit
+- [✅] 08 SEO audit gardening, updated content data for SEO, upload favicons - CLEANUP before seo is implemented
+- [ ] 08b SEO audit
 - [ ] 09 Close-out: Lighthouse budgets, accessibility audit, domain (site + verified Resend sender; contact mail lands in spam until then), launch
 
 ## Later
 
-- Restaurant costing app as a fourth project (the backend case study)
+- Sundet case study: fill the two visible TODOs (how the demo gets its content; Lighthouse and accessibility scores)
+- Sinolabs testimonial on About, once Jacob approves the wording (content change, plus the e2e "no testimonial" check flips)
+- Probell testimonial from Gazmend
 - Hand-written project changelogs
 - Lab page for CSS experiments
 - Theme toggle for reading pages
 - Cursor-following preview image
-- Sinolabs testimonial on About, once Jesper approves the wording (content change, plus the e2e "no testimonial" check flips)
