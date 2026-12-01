@@ -66,11 +66,16 @@ describe("content queries (production)", () => {
   it("leaves drafts out", () => {
     vi.stubEnv("NODE_ENV", "production");
     expect(getCaseStudies().every((s) => !s.draft)).toBe(true);
-    // portfolio.mdx is still a draft; probell and sundet are published.
-    expect(getCaseStudy("portfolio")).toBeUndefined();
-    expect(getCaseStudy("probell")?.slug).toBe("probell");
+    // All three case studies are published, so all three stay in production.
+    // No content entry is a draft right now; derive.test.ts ("hides drafts
+    // only in production") covers a draft being left out.
+    expect(getCaseStudies().map((s) => s.slug)).toEqual([
+      "probell",
+      "sundet",
+      "portfolio",
+    ]);
     // now.mdx and about.mdx are published (draft: false), so they stay in
-    // production. (portfolio.mdx above covers a draft being left out.)
+    // production.
     expect(getNow()?.draft).toBe(false);
     expect(getAbout()?.draft).toBe(false);
   });
