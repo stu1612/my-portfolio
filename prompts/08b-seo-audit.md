@@ -170,7 +170,39 @@ Check: the table is written and every fix is covered by a passing test. Commit: 
 
 ## Result
 
-Filled at close-out.
+Built in 5 steps (6 commits plus the plan commit). Typecheck and lint are clean, and 285 unit tests and 232 e2e and axe tests pass, on a fresh server with `caffeinate`.
+
+### What changed from the plan, and why
+
+1. **The homepage sets its own canonical, not the root layout.** A root `alternates.canonical: "/"` is inherited by every page that doesn't set one, including not-found pages, so `/blog/nope` would have claimed the homepage as its canonical URL. The homepage now calls `pageMetadata({ path: "/" })`. A test checks that a not-found page has no canonical.
+2. **`pageMetadata` defaults `og:image` to the site card, and routes with their own card pass `ownCard: true`.** The plan said to leave `images` out so the file-based card is used. That only works on a route with its own `opengraph-image` file: a page that sets `openGraph` replaces the root's file-based card, so `/about`, `/now`, `/blog` and `/contact` had no `og:image`. Checked in the build: setting `images` also overrides a card file in the same folder, despite what the docs say, so case studies and posts opt out. Tests cover both shapes and which card each route gets.
+3. **Fonts are 258 KB, not about 150 KB.** Google Fonts has no static Archivo, so ExtraBold (wght 800, wdth 100) was instanced from the variable font with `fontTools`, in a throwaway virtualenv outside the project, so no dependency was added. Licences are `Archivo-OFL.txt` and `IBMPlexMono-OFL.txt`, because two files can't both be `OFL.txt`.
+4. **The "● Open to work" dot is drawn as a circle, not typed.** Neither font has the glyph, and Satori then tried to download a font during the build (failed with 400).
+5. **Case study titles use `title`, not `client`** (audit finding): "Self-initiated · Stu Bolderson" became "Developer Portfolio · Stu Bolderson".
+6. **Added unit tests beyond the plan:** `og-theme`, `og-card` (title sizing), and the JSON-LD escape. The plan only required the pure builders.
+7. **`/work/[slug]` and `/blog/[slug]` OG routes prerender** (● SSG in the build output) under `cacheComponents`, so the plan's fallback wasn't needed.
+
+### Test files changed
+
+New: `e2e/seo.spec.ts`, `src/lib/site.test.ts`, `src/features/seo/metadata.test.ts`, `sitemap.test.ts`, `og-theme.test.ts`, `og-card.test.ts`, `json-ld.test.ts`. No existing test file was changed.
+
+### Checks run
+
+- **Typecheck, lint, unit tests, e2e and axe:** pass. One full e2e run timed out because the Mac slept (the known false failure). One layout test (`case-study.spec.ts` "long code line", 375px) failed once in 3 full runs and passed alone and on the rerun, so it's flaky and unrelated.
+- **Screenshots at 375, 768 and 1440px, compared against a build of `dev`:** 75 each. Differences:
+  - **`/blog` and `/contact`, all widths:** the new decks (decision 6). Header text is different and longer, so those pages are 32px taller at 375px. The page layout is otherwise the same.
+  - **Navbar clock digit** (about 8×10 px) on almost every shot: the live clock changing between runs.
+  - **Homepage at 375 and 768px:** the row titles caught in different states of the selected-row fade. The baseline also differs from itself between runs, so it's capture timing, not this plan.
+  - Everything else: no difference.
+- **Lighthouse CI:** not run. There's no script yet (plan 09).
+- **Prettier:** `src/features/seo/theme-color.test.ts` and `e2e/favicon.spec.ts` (plan 08) fail `format:check`. I left them alone.
+
+### Pending for Stu
+
+- Read the three cards in `test-results/og/` (saved during step 3). Do they feel like the site? One thing to judge: card titles are Archivo 800 at normal width, while the homepage index titles are 900 at 125% width.
+- After `dev` → `main` deploys: paste the production URL, one case study and one post into the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) and the [Rich Results Test](https://search.google.com/test/rich-results).
+- Check the titles in a browser tab and a search-result preview.
+- Audit findings marked "for Stu" or "plan 09" in the table above: the "here" link in `about.mdx`, the placeholder comment in `contact-form.tsx`, the visible TODOs, and the not-found page (no `lang` or `h1`, status 200, duplicate icon tags).
 
 ### Audit findings (step 5)
 
