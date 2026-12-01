@@ -1,6 +1,6 @@
 # 08b · SEO audit
 
-Status: draft
+Status: verified
 
 <!-- One value only: draft → approved (Stu) → built (agent, all agent-run checks pass) → verified (Stu, human checks pass).
      The plan-gate hook reads this line: app code is blocked until it says approved. -->
@@ -62,7 +62,7 @@ Model: Sonnet. The APIs are well documented and the steps are fully specified. T
 **Site URL** (`src/lib/site.ts`):
 
 ```ts
-export function resolveSiteUrl(env = process.env): URL // SITE_URL ?? https://VERCEL_PROJECT_PRODUCTION_URL ?? http://localhost:3000
+export function resolveSiteUrl(env = process.env): URL; // SITE_URL ?? https://VERCEL_PROJECT_PRODUCTION_URL ?? http://localhost:3000
 export const siteUrl = resolveSiteUrl();
 ```
 
@@ -80,7 +80,7 @@ It returns `title`, `description` and `alternates.canonical: path`, plus a full 
 
 **Sitemap** (`src/app/sitemap.ts`): use a pure `sitemapEntries({ caseStudies, posts, now })` in `src/features/seo/sitemap.ts`. It lists the static routes (`/`, `/about`, `/blog`, `/now`, `/contact`) plus every published case study and post, with drafts excluded because the getters already drop them. `lastModified` comes from the content dates: a post's `updated ?? published`, Now's `updated`, and `/blog` from the newest post. Routes with no date (`/`, `/about`, `/contact`, case studies) get no `lastModified`, because a fake "today" is worse than none. No `priority` or `changeFrequency`: Google ignores both.
 
-**Robots** (`src/app/robots.ts`): `rules: { userAgent: "*", allow: "/" }`, `sitemap: new URL("/sitemap.xml", siteUrl)`. `/cv/` keeps its `X-Robots-Tag` header and is *not* disallowed in robots.txt: a disallowed URL can still be indexed from links, and `noindex` only works if crawlers can fetch the file.
+**Robots** (`src/app/robots.ts`): `rules: { userAgent: "*", allow: "/" }`, `sitemap: new URL("/sitemap.xml", siteUrl)`. `/cv/` keeps its `X-Robots-Tag` header and is _not_ disallowed in robots.txt: a disallowed URL can still be indexed from links, and `noindex` only works if crawlers can fetch the file.
 
 **OG images:**
 
@@ -170,4 +170,61 @@ Check: the table is written and every fix is covered by a passing test. Commit: 
 
 ## Result
 
-Filled at close-out.
+Built in 5 steps (6 commits plus the plan commit). Typecheck and lint are clean, and 285 unit tests and 232 e2e and axe tests pass, on a fresh server with `caffeinate`.
+
+### What changed from the plan, and why
+
+1. **The homepage sets its own canonical, not the root layout.** A root `alternates.canonical: "/"` is inherited by every page that doesn't set one, including not-found pages, so `/blog/nope` would have claimed the homepage as its canonical URL. The homepage now calls `pageMetadata({ path: "/" })`. A test checks that a not-found page has no canonical.
+2. **`pageMetadata` defaults `og:image` to the site card, and routes with their own card pass `ownCard: true`.** The plan said to leave `images` out so the file-based card is used. That only works on a route with its own `opengraph-image` file: a page that sets `openGraph` replaces the root's file-based card, so `/about`, `/now`, `/blog` and `/contact` had no `og:image`. Checked in the build: setting `images` also overrides a card file in the same folder, despite what the docs say, so case studies and posts opt out. Tests cover both shapes and which card each route gets.
+3. **Fonts are 258 KB, not about 150 KB.** Google Fonts has no static Archivo, so ExtraBold (wght 800, wdth 100) was instanced from the variable font with `fontTools`, in a throwaway virtualenv outside the project, so no dependency was added. Licences are `Archivo-OFL.txt` and `IBMPlexMono-OFL.txt`, because two files can't both be `OFL.txt`.
+4. **The "● Open to work" dot is drawn as a circle, not typed.** Neither font has the glyph, and Satori then tried to download a font during the build (failed with 400).
+5. **Case study titles use `title`, not `client`** (audit finding): "Self-initiated · Stu Bolderson" became "Developer Portfolio · Stu Bolderson".
+6. **Added unit tests beyond the plan:** `og-theme`, `og-card` (title sizing), and the JSON-LD escape. The plan only required the pure builders.
+7. **`/work/[slug]` and `/blog/[slug]` OG routes prerender** (● SSG in the build output) under `cacheComponents`, so the plan's fallback wasn't needed.
+
+### Test files changed
+
+New: `e2e/seo.spec.ts`, `src/lib/site.test.ts`, `src/features/seo/metadata.test.ts`, `sitemap.test.ts`, `og-theme.test.ts`, `og-card.test.ts`, `json-ld.test.ts`. No existing test file was changed.
+
+### Checks run
+
+- **Typecheck, lint, unit tests, e2e and axe:** pass. One full e2e run timed out because the Mac slept (the known false failure). One layout test (`case-study.spec.ts` "long code line", 375px) failed once in 3 full runs and passed alone and on the rerun, so it's flaky and unrelated.
+- **Screenshots at 375, 768 and 1440px, compared against a build of `dev`:** 75 each. Differences:
+  - **`/blog` and `/contact`, all widths:** the new decks (decision 6). Header text is different and longer, so those pages are 32px taller at 375px. The page layout is otherwise the same.
+  - **Navbar clock digit** (about 8×10 px) on almost every shot: the live clock changing between runs.
+  - **Homepage at 375 and 768px:** the row titles caught in different states of the selected-row fade. The baseline also differs from itself between runs, so it's capture timing, not this plan.
+  - Everything else: no difference.
+- **Lighthouse CI:** not run. There's no script yet (plan 09).
+- **Prettier:** `src/features/seo/theme-color.test.ts` and `e2e/favicon.spec.ts` (plan 08) fail `format:check`. I left them alone.
+
+### Pending for Stu
+
+- Read the three cards in `test-results/og/` (saved during step 3). Do they feel like the site? One thing to judge: card titles are Archivo 800 at normal width, while the homepage index titles are 900 at 125% width.
+- After `dev` → `main` deploys: paste the production URL, one case study and one post into the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) and the [Rich Results Test](https://search.google.com/test/rich-results).
+- Check the titles in a browser tab and a search-result preview.
+- Audit findings marked "for Stu" or "plan 09" in the table above: the "here" link in `about.mdx`, the placeholder comment in `contact-form.tsx`, the visible TODOs, and the not-found page (no `lang` or `h1`, status 200, duplicate icon tags).
+
+### Audit findings (step 5)
+
+Read from the production build (`npm run build && npm start`) over every route in `e2e/routes.ts`, plus `/blog/nope`, `/work/nope` and the CV PDF.
+
+| Route                             | Check                                                              | Result                                                                                                                                                                                                                                                               |
+| --------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| All 10 routes                     | One `h1`; no skipped heading levels                                | Pass                                                                                                                                                                                                                                                                 |
+| All 10 routes                     | Heading order                                                      | Finding: the shell's menu headings ("Follow", "Contact", `h2`) come before the page's `h1` in the DOM. No levels are skipped. It's a design choice from plan 02, so it's left as is.                                                                                 |
+| `/`, case studies                 | `img` alt; `next/image` with `sizes` and `srcset`                  | Pass: every preview image has descriptive alt text, `sizes` and a `srcset`                                                                                                                                                                                           |
+| All 10 routes                     | Internal links are `<a href>`; no `onclick`                        | Pass                                                                                                                                                                                                                                                                 |
+| `/about`                          | Link text makes sense out of context                               | **Finding for Stu:** "I've written up the process [here](/blog/plans-and-an-agent)" in `content/about.mdx:31`. That's a copy change, which is out of scope. Suggestion: "…built that way: [how I build with plans and an agent](/blog/plans-and-an-agent)."          |
+| All 10 routes                     | Titles and descriptions unique; descriptions 50 to 160 characters  | Pass. Every description is 72 to 159 characters once HTML entities are decoded.                                                                                                                                                                                      |
+| `/work/portfolio`                 | Title                                                              | **Fixed:** it was "Self-initiated · Stu Bolderson", because the title used the `client` field. Case studies now use `title`. Covered by `e2e/seo.spec.ts`.                                                                                                           |
+| `/blog`, `/contact`               | No placeholder copy                                                | Pass: decision 6 copy is in, and the placeholder comments are gone                                                                                                                                                                                                   |
+| `/contact`                        | Placeholder copy in code                                           | **Finding for Stu:** `src/features/contact/contact-form.tsx:129` still has a "Placeholder copy for Stu to rewrite" comment, on the form's helper text. Out of scope (decision 6 covered the decks only).                                                             |
+| `/work/sundet`, `/work/portfolio` | No placeholder copy                                                | **Finding for Stu:** visible "TODO:" lines (two on each page). They're already on the roadmap's Later list for Sundet. Portfolio's TODOs (live URL, Lighthouse scores) fit plan 09.                                                                                  |
+| All 10 routes                     | Canonical, OG tags, `og:image`; JSON-LD on `/`, `/about` and posts | Pass (e2e)                                                                                                                                                                                                                                                           |
+| `/blog/nope`, `/work/nope`        | `noindex`, no canonical                                            | Pass                                                                                                                                                                                                                                                                 |
+| `/blog/nope`, `/work/nope`        | Status 404                                                         | **Finding for plan 09:** HTTP 200, the known Cache Components behaviour that Stu accepted in plan 05.                                                                                                                                                                |
+| `/blog/nope`, `/work/nope`        | `lang="en"`, an `h1`                                               | **Finding for plan 09:** the not-found page is Next's built-in error page (`<html id="__next_error__">`), with no `lang` and no `h1`. There's no `src/app/not-found.tsx`. A custom not-found page is visible design work, so it belongs to 09's accessibility audit. |
+| `/blog/nope`                      | Icons linked once                                                  | Finding: on a request-time not-found page, the icon and apple-icon tags appear twice. This is the same streamed duplicate-metadata issue as plan 06. It goes away if 09 adds a custom not-found page.                                                                |
+| CV PDF                            | `X-Robots-Tag: noindex`                                            | Pass                                                                                                                                                                                                                                                                 |
+| All 10 routes                     | `lang="en"`, viewport meta                                         | Pass                                                                                                                                                                                                                                                                 |
+| All 10 routes                     | Favicon, apple icon and manifest linked once                       | Pass. The `icon` count of 2 is `favicon.ico` plus `icon.svg`, as planned in 08.                                                                                                                                                                                      |

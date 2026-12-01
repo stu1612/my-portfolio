@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import { ViewTransition } from "react";
+import {
+  baseOpenGraph,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  TITLE_TEMPLATE,
+} from "@/features/seo/metadata";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -17,10 +24,14 @@ const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
 });
 
+// No canonical here: it would be inherited by not-found pages. The homepage
+// sets its own (src/app/(home)/page.tsx), as every other page does.
 export const metadata: Metadata = {
-  title: "Stu — Full-stack developer",
-  description:
-    "Portfolio of Stu, a full-stack developer in Copenhagen and Skåne.",
+  metadataBase: siteUrl,
+  title: { default: SITE_TITLE, template: TITLE_TEMPLATE },
+  description: SITE_DESCRIPTION,
+  openGraph: { ...baseOpenGraph, type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

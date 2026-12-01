@@ -2,6 +2,23 @@
 
 export type NavItem = { label: string; href: string };
 
+type SiteEnv = Record<string, string | undefined>;
+
+/**
+ * The canonical origin for metadata, the sitemap and structured data.
+ * SITE_URL wins (plan 09 sets it with the domain), then Vercel's production
+ * host, then localhost. Canonicals point at production even on previews.
+ */
+export function resolveSiteUrl(env: SiteEnv = process.env): URL {
+  if (env.SITE_URL) return new URL(env.SITE_URL);
+  if (env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return new URL(`https://${env.VERCEL_PROJECT_PRODUCTION_URL}`);
+  }
+  return new URL("http://localhost:3000");
+}
+
+export const siteUrl = resolveSiteUrl();
+
 export const site = {
   name: "Stu Bolderson",
   location: "Lund",

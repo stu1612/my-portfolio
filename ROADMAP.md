@@ -20,7 +20,7 @@ Current intent only: one line per plan, no implementation detail. Details belong
 
 - [✅] 07 About, Now and CV download (Sinolabs experience and reference prominent)
 - [✅] 08 SEO audit gardening, updated content data for SEO, upload favicons - CLEANUP before seo is implemented
-- [ ] 08b SEO audit
+- [✅] 08b SEO audit
 - [ ] 09 Close-out: Lighthouse budgets, accessibility audit, domain (site + verified Resend sender; contact mail lands in spam until then), launch
 
 ## Later

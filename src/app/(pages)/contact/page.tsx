@@ -1,17 +1,17 @@
-import type { Metadata } from "next";
 import { ArticleHeader } from "@/components/ui/article-header";
 import { ContactForm } from "@/features/contact/contact-form";
+import { pageMetadata } from "@/features/seo/metadata";
 import { cvFile } from "@/lib/cv";
 import { site } from "@/lib/site";
 
-// Placeholder copy for Stu to rewrite.
 const DECK =
-  "Hiring for a frontend or full-stack role in Copenhagen or Skåne, or have a project in mind? Send a message and I'll reply by email.";
+  "Hiring a frontend or full-stack developer in Copenhagen or Skåne? Send a message and I'll reply by email within two working days.";
 
-export const metadata: Metadata = {
-  title: "Contact · Stu Bolderson",
+export const metadata = pageMetadata({
+  title: "Contact",
   description: DECK,
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   const cv = cvFile();

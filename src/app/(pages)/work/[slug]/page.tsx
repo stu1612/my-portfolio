@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CaseStudyHeader } from "@/features/case-study/case-study-header";
 import { Cover } from "@/features/case-study/cover";
 import { NextProject } from "@/features/case-study/next-project";
+import { pageMetadata } from "@/features/seo/metadata";
 import {
   EMPTY_SLUG,
   getCaseStudies,
@@ -28,10 +29,13 @@ export async function generateMetadata({
 }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const entry = find((await params).slug);
   if (!entry) return {};
-  return {
-    title: `${entry.client} · Stu Bolderson`,
+  // The title, not the client: self-initiated work has no client name.
+  return pageMetadata({
+    title: entry.title,
     description: entry.summary,
-  };
+    path: entry.url,
+    ownCard: true,
+  });
 }
 
 export default async function CaseStudyPage({
