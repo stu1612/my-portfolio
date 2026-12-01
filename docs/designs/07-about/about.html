@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>07 about · from about-page-spec</title>
+    <!-- Design reference for prompts/07-about-now-cv.md, following Stu's
+         about-page-spec.md (§4). Not app code. [TODO] marks content Stu
+         still has to supply. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="../../../src/styles/tokens.css" />
+    <link rel="stylesheet" href="../05-case-study/base.css" />
+    <link rel="stylesheet" href="../05b-blog/blog.css" />
+    <link rel="stylesheet" href="about.css" />
+  </head>
+  <body>
+    <header class="bar gutter">
+      <a class="meta" href="#">Stu Bolderson</a>
+      <div class="bar-right">
+        <p class="status meta">
+          <span class="dot"></span>Lund 14:32 · Open to work
+        </p>
+        <span class="menu-icon" aria-label="Menu"
+          ><span></span><span></span><span></span
+        ></span>
+      </div>
+    </header>
+
+    <main class="gutter">
+      <div class="about">
+        <div class="page-head">
+          <p class="meta muted">About · Lund, Sweden</p>
+          <h1 class="headline">About</h1>
+          <p class="dek">
+            Web developer in Lund, building from the frontend down into the
+            backend.
+          </p>
+        </div>
+
+        <div class="prose">
+          <p>
+            I'm Stu, a web developer based in Lund, building for the web from
+            the frontend down into the backend.
+          </p>
+          <p>
+            I came to code after years in hospitality, operations and data work,
+            and it shows in how I build: plan properly, ship something that
+            works, and care about the person on the other end of it.
+          </p>
+          <p>
+            These days I work agentically. I write the specs, the plans and the
+            guardrails. AI agents do much of the building, and I review, test
+            and sign off on every change. This site was built that way — I've
+            written up the process <a href="#">here</a>.
+          </p>
+          <p>
+            But I don't let the tools do my learning for me. Before a project
+            gets going, I map out the code and concepts it will need, then study
+            and test them myself before the setup goes too far. My current
+            project, a costing tool for small restaurants, is built that way on
+            purpose. It's a hands-on deep dive into the backend, not a fully
+            agentic build. The idea grew out of years of watching good kitchens
+            lose money on spreadsheets.
+          </p>
+          <p>
+            When I'm not coding, I'm usually behind a pizza oven at Cucco
+            Osteria.
+          </p>
+        </div>
+
+        <section class="experience" aria-labelledby="experience">
+          <h2 class="meta muted" id="experience">Experience</h2>
+          <ol>
+            <li class="entry">
+              <p class="meta">
+                Frontend Developer Intern — Sinolabs, Copenhagen
+              </p>
+              <p class="meta muted when">[TODO] – [TODO]</p>
+              <p class="note body-sm">
+                Built and shipped a Vue 3 web application in a startup team.
+              </p>
+            </li>
+            <li class="entry">
+              <p class="meta">Freelance Web Developer</p>
+              <p class="meta muted when">[TODO] – present</p>
+              <p class="note body-sm">
+                Client sites including Probell Nutrition.
+                <a href="#">Case study →</a>
+              </p>
+            </li>
+            <li class="entry">
+              <p class="meta">Full Stack Diploma — Code Institute</p>
+              <p class="meta muted when">[TODO]</p>
+              <p class="note body-sm">First Class Honours</p>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Omitted entirely when there is no approved quote. -->
+        <figure class="frame testimonial">
+          <p class="meta testimonial-label">
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path d="M2 4h5v5H4l-2 3V4ZM9 4h5v5h-3l-2 3V4Z" /></svg
+            >Testimonial
+          </p>
+          <blockquote>"[TODO: exact wording from Jesper]"</blockquote>
+          <figcaption class="meta muted">
+            Jesper [TODO], CEO, Sinolabs
+          </figcaption>
+        </figure>
+
+        <div class="aside">
+          <a class="cv meta" href="#" download aria-describedby="cv-meta">
+            Download CV <span class="arrow" aria-hidden="true">↓</span>
+          </a>
+          <p class="meta muted cv-meta" id="cv-meta">
+            PDF · 120 KB · Updated [TODO]
+          </p>
+          <a class="arrow-link meta" href="#"
+            >Get in touch <span aria-hidden="true">→</span></a
+          >
+        </div>
+      </div>
+
+      <!-- Desktop only (1024px+): replaces the button above. -->
+      <a
+        class="cv-float"
+        href="#"
+        download
+        aria-label="Download CV, PDF, 120 KB"
+      >
+        <svg
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          aria-hidden="true"
+        >
+          <g class="arrow"><path d="M10 3v9M6 8.5l4 4 4-4" /></g>
+          <path d="M3.5 14v2.5h13V14" />
+        </svg>
+      </a>
+    </main>
+
+    <footer class="foot gutter">
+      <p class="meta muted">© 2026 Stu Bolderson</p>
+    </footer>
+  </body>
+</html>

@@ -1,6 +1,6 @@
 // Pure helpers for content entries. No generated imports, so Vitest can test them.
 
-export type Collection = "caseStudies" | "posts" | "now";
+export type Collection = "caseStudies" | "posts" | "now" | "about";
 
 const WORDS_PER_MINUTE = 225;
 
@@ -18,6 +18,8 @@ export function urlFor(collection: Collection, slug?: string): string {
       return `/blog/${slug}`;
     case "now":
       return "/now";
+    case "about":
+      return "/about";
   }
 }
 
@@ -47,7 +49,7 @@ export function sortCaseStudies<T extends { order: number }>(
   return [...items].sort((a, b) => a.order - b.order);
 }
 
-/** For single-file collections (Now): exactly one file, or the build fails. */
+/** For single-file collections (Now, About): exactly one file, or the build fails. */
 export function assertSingle<T>(items: readonly T[], name: string): T {
   if (items.length !== 1) {
     throw new Error(

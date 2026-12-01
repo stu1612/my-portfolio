@@ -1,8 +1,13 @@
 // The only module that imports the generated content. Pages and components
 // read content through these functions (lint-enforced), so swapping the
 // source later (a CMS, say) changes this folder and nothing else.
-import { allCaseStudies, allNows, allPosts } from "content-collections";
-import type { CaseStudy, Now, Post } from "content-collections";
+import {
+  allAbouts,
+  allCaseStudies,
+  allNows,
+  allPosts,
+} from "content-collections";
+import type { About, CaseStudy, Now, Post } from "content-collections";
 import {
   assertSingle,
   isPublished,
@@ -10,7 +15,7 @@ import {
   sortPosts,
 } from "./derive";
 
-export type { CaseStudy, Now, Post };
+export type { About, CaseStudy, Now, Post };
 
 // Read per call so tests can switch the environment.
 const isProduction = () => process.env.NODE_ENV === "production";
@@ -40,6 +45,12 @@ export function getPost(slug: string): Post | undefined {
 /** The Now entry, or undefined while it is a draft in production. */
 export function getNow(): Now | undefined {
   const entry = assertSingle(allNows, "now");
+  return isPublished(entry, isProduction()) ? entry : undefined;
+}
+
+/** The About entry, or undefined while it is a draft in production. */
+export function getAbout(): About | undefined {
+  const entry = assertSingle(allAbouts, "about");
   return isPublished(entry, isProduction()) ? entry : undefined;
 }
 

@@ -126,3 +126,37 @@ for (const width of widths) {
     });
   });
 }
+
+// About (plan 07): 1024px is where the CV button gives way to the floating
+// icon. And each CV link with keyboard focus: the button at 375px, the icon
+// at 1440px.
+test(`screenshot: /about at 1024px`, async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await page.goto("/about");
+  await page.screenshot({
+    path: `test-results/screenshots/about-1024${reducedMotion ? "-reduced" : ""}.png`,
+    fullPage: true,
+  });
+});
+
+for (const [width, before] of [
+  [375, /Case study/],
+  [1440, /Get in touch/],
+] as const) {
+  test(`screenshot: /about at ${width}px, CV link focused`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/about");
+    const main = page.locator("main:visible");
+    await main.getByRole("link", { name: before }).focus();
+    await page.keyboard.press("Tab");
+    const cv = main.getByRole("link", { name: /^Download CV/ });
+    await expect(cv).toBeFocused();
+    // Let the 150ms hover/focus transition finish.
+    await page.waitForTimeout(300);
+    await page.screenshot({
+      path: `test-results/screenshots/about-${width}-cv-focus${reducedMotion ? "-reduced" : ""}.png`,
+    });
+  });
+}
