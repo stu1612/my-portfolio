@@ -71,3 +71,27 @@ test("a not-found page is noindex and has no canonical", async ({ page }) => {
   for (const content of robots) expect(content).toMatch(/noindex/);
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
 });
+
+test.describe("sitemap and robots", () => {
+  test("/sitemap.xml lists exactly the routes in routes.ts", async ({
+    request,
+  }) => {
+    const response = await request.get("/sitemap.xml");
+    expect(response.status()).toBe(200);
+    const xml = await response.text();
+    const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    for (const url of urls) expect(url).toMatch(/^https?:\/\//);
+    const paths = urls.map((url) => new URL(url).pathname);
+    expect([...paths].sort()).toEqual([...routes].sort());
+  });
+
+  test("/robots.txt names the sitemap and doesn't disallow /cv/", async ({
+    request,
+  }) => {
+    const response = await request.get("/robots.txt");
+    expect(response.status()).toBe(200);
+    const text = await response.text();
+    expect(text).toMatch(/^Sitemap: https?:\/\/.+\/sitemap\.xml$/m);
+    expect(text).not.toMatch(/^Disallow: \/cv/m);
+  });
+});
