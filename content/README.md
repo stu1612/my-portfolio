@@ -82,7 +82,7 @@ experience: # 1 to 4 entries, shown in this order
       label: Case study
 testimonial: # optional; leave it out and the section isn't shown
   quote: Exact wording, with permission.
-  name: Jesper Surname
+  name: Jacob Surname
   role: CEO
   company: Sinolabs
 draft: false

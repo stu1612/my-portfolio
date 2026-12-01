@@ -1,14 +1,111 @@
 ---
-title: TODO
+title: Developer Portfolio
 displayName: PORTFOLIO
-summary: TODO the problem, in one sentence
-client: TODO
-role: TODO
-year: 0 # TODO
+summary: A career-changer's portfolio has to prove judgement, not just output, so I built it agentically from a written spec, with every change behind my approval.
+client: Self-initiated
+role: Design, specification and engineering sign-off
+year: 2026
 stack:
-  - TODO
+  - Next.js
+  - TypeScript
+  - MDX
+  - Tailwind CSS
+  - Resend
 order: 3
+preview:
+  src: /previews/portfolio.jpg
+  alt: "Portfolio homepage: an editorial project index in large type over a dark gradient stage"
+liveUrl: https://stu-bolderson-portfolio.vercel.app/
 draft: true
 ---
 
-TODO: write the portfolio case study.
+## The problem
+
+A portfolio for a developer in Copenhagen and Skåne competes with hundreds of others that look the same: a hero, a card grid, a todo app. Mine had to do two jobs: get a recruiter to see real work within seconds, and show how I build, not only what I've built.
+
+How I build is the harder part to show. I work agentically on purpose: I write the spec and the plans, an AI agent writes most of the code, and I review and sign off. Saying that on a CV is easy. This site is where I show the process holding up.
+
+This is my third agentic build, and the first where the agent is trusted to do most of the work. The first two were learning builds, a way to learn how to work with Claude. In both, the agent ran in a sandbox with no guardrails, and I fixed its mistakes afterwards. This one is built with rules, hooks and CI that keep every change behind my approval.
+
+It's also my last learning project before I build software professionally. Next I want to go deeper into the backend: authentication, databases and data modelling, with the agent doing the typing and me making the decisions.
+
+## Constraints
+
+- Pure CSS. No animation libraries, partly on principle and partly because my own laptop can't run them smoothly.
+- One signature interaction, done well, with everything else quiet.
+- Accessible by default: every hover state has a keyboard equivalent, and motion respects `prefers-reduced-motion`.
+- Free hosting on Vercel's Hobby tier.
+- Nothing reaches `main` without my approval, even though an agent does most of the typing.
+
+## What I built
+
+A Next.js App Router site in strict TypeScript. Case studies and blog posts are MDX, so the writing lives in the repo next to the code and can use components like the callouts on this page. Resend handles the contact form, and Vercel hosts it.
+
+The homepage is an editorial project index: each project is one row in large Archivo type. Hovering or focusing a row dims the others with `:has()`, and the active title fades into the fixed gradient behind it. IBM Plex Mono is used only for metadata such as stack, year and labels, never for body text.
+
+Themes are set by route, not by a toggle. The homepage is always dark, and every reading page (case studies, blog, About, Contact) is light, because those pages are mostly text.
+
+<Callout type="decision">
+  Dropped my original idea of a spinning 3D cube as the navigation. Only one
+  face is readable at a time, touch screens have no hover to stop it, and it put
+  an interaction between a recruiter and the work. The project index is the
+  navigation and the signature visual at once.
+</Callout>
+
+<Callout type="decision">
+  Dropped the per-project colour shift on hover. Both client brands are red, so
+  the effect would have looked the same on every row. The hovered title fades
+  into the gradient instead.
+</Callout>
+
+## How the agent works
+
+The repo is set up so the agent can do most of the building without being trusted blindly.
+
+- **AGENTS.md** holds the rules, who owns which files, and the design system, with each rule marked Must or Suggested.
+- **ROADMAP.md** records the order of the work as intent, not tasks.
+- **Every feature starts as a plan** in `prompts/`, with a status that moves `draft → approved → built → verified`. The agent sets `draft` and `built`. Only I set `approved` and `verified`.
+- **Hooks in `.claude/` enforce it.** Before each tool call, scripts block dependency installs, pushes and merges, edits to protected files, raw hex colours outside `tokens.css`, skipped tests, and commits on `main` or `dev`. App code can't be edited until the plan on that branch says `approved`.
+- **Branches flow `feat/* → dev → main`.** The agent opens pull requests into `dev`. I merge, and CI has to be green first.
+
+<Callout type="decision">
+  Kept both hooks and CI. The hooks guard the agent while it works locally. CI
+  guards every pull request, whoever wrote it.
+</Callout>
+
+## What went wrong
+
+**The plan template could never pass its own gate.** The first draft listed every status on one line: `draft | approved | built | verified`. The hook reads that line, and a line holding all four values would never count as `approved`. It failed safe, but it would have blocked work with a confusing message. Plans now start at `Status: draft` with the ownership of each step written underneath.
+
+<Callout type="wrong">
+  The first plan gate only protected `src/`. Once I stated the actual goal,
+  "nothing reaches main without my approval", two gaps showed up: the agent
+  could still commit changes to docs or config straight onto `main`, and it
+  could edit its own hooks and settings to switch the guards off. Both are now
+  blocked, and I tested them against a scratch repo before trusting them.
+</Callout>
+
+**Statuses that said "done" too early.** This came from Roam, an earlier React Native learning build, where a plan was marked done while my own checks were still pending. That's why `verified` here can only be set by me: it means I checked it, not that the agent finished.
+
+## Decisions along the way
+
+- **MDX over a CMS.** The content is mine, it changes with the code, and building the MDX pipeline is a skill worth showing. Nobody else edits it, so a CMS would only add moving parts.
+- **Questions before approval.** Every plan has a "What I need to understand" section: new APIs with links to their docs, and the questions I should be able to answer about the feature in an interview. I read it before I approve anything, which is how I keep ownership of code I didn't type.
+- **Colocated by feature.** Each feature's components, logic and tests live in one folder under `src/features/`, with only shared code in `components/ui/` and `lib/`. Files were moved with `git mv` so their history stays intact.
+- **Fonts through `next/font`.** The files are self-hosted at build time, so there's no request to Google at runtime and no layout shift when the fonts load.
+- **Dangdi left out.** I built it during my internship at Sinolabs, but the live app has changed so much that it no longer shows my work. The internship stays on my About page and CV.
+
+<Callout type="ai">
+  Claude Code built the site from AGENTS.md and one plan per feature. When the
+  safeguards were in place, I asked the agent to review them against the goal
+  and propose fixes without editing anything, since an agent rewriting its own
+  guardrails would defeat the point. I also wrote a `/start` skill that reads
+  the roadmap and open plans when I come back to the codebase after time away,
+  so neither of us starts from a stale picture.
+</Callout>
+
+## Outcome
+
+TODO: live URL once the custom domain is set up, and which milestones have shipped.
+
+TODO: Lighthouse mobile scores and accessibility results (axe in CI plus the manual checks axe can't cover: focus order, alt text, motion, contrast over the gradient).

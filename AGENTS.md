@@ -20,6 +20,7 @@ Scripts are added in plan 00. Until then, only the first four exist.
 - Routes in src/app/; they import from components and features. Global site-frame components (shell, navbar, footer) in src/components/; generic presentational components in src/components/ui/. Code owned by one feature (components, hooks, logic, types, tests) in src/features/<feature>/. Non-UI logic shared by 2+ features in src/lib/ (exception: src/lib/content/ also holds the MDX renderer). Pure logic is written so Vitest can test it without a browser. Tests sit beside the file they test.
 - Styles: `src/styles/tokens.css` imported by `src/app/globals.css`. No other global CSS.
 - Never edit `.next/`, `node_modules/` or generated files.
+- Icons use Next's file conventions in src/app/ (favicon.ico, icon.svg, apple-icon.png); manifest icons live in public/icons/ and the manifest is src/app/manifest.ts. theme-color is set per route group from tokens.
 
 ## Who owns what
 

@@ -23,25 +23,22 @@ test.describe("header", () => {
       { ignoreCase: true },
     );
     await expect(header(page)).toContainText(
-      "A Swedish supplement brand launching in the US",
+      "A Swedish supplement brand entering the US",
     );
     const facts = header(page).locator("dl");
     for (const label of ["Role", "Stack", "Year", "Read"]) {
       await expect(facts.locator("dt", { hasText: label })).toHaveCount(1);
     }
     await expect(facts).toContainText("Design and development (freelance)");
-    await expect(facts).toContainText("Astro · Vercel · HubSpot · TypeScript");
+    await expect(facts).toContainText("Astro · TypeScript · Vercel · HubSpot");
     await expect(
       header(page).getByRole("link", { name: "Live site" }),
     ).toHaveAttribute("href", "https://probellnutrition.com");
   });
 
-  test("no live site link without a liveUrl", async ({ page }) => {
-    await page.goto("/work/sundet");
-    await expect(
-      header(page).getByRole("link", { name: "Live site" }),
-    ).toHaveCount(0);
-  });
+  // "No live site link without a liveUrl" is a unit test in
+  // src/features/case-study/case-study-header.test.tsx: every published
+  // case study now has a live site.
 
   test("the cover has alt text", async ({ page }) => {
     await page.goto("/work/probell");
