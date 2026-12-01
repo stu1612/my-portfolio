@@ -33,6 +33,7 @@ export async function generateMetadata({
     title: post.title,
     description: post.description,
     path: post.url,
+    ownCard: true,
     type: "article",
     published: post.published,
     updated: post.updated,

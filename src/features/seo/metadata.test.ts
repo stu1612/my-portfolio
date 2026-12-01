@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pageMetadata, SITE_TITLE } from "./metadata";
+import { pageMetadata, SITE_OG_IMAGE, SITE_TITLE } from "./metadata";
 
 describe("pageMetadata", () => {
   it("builds a website page: title, description, canonical and full openGraph", () => {
@@ -16,6 +16,7 @@ describe("pageMetadata", () => {
       openGraph: {
         siteName: "Stu Bolderson",
         locale: "en_GB",
+        images: [SITE_OG_IMAGE],
         type: "website",
         url: "/about",
         title: "About",
@@ -60,8 +61,21 @@ describe("pageMetadata", () => {
     expect(meta.alternates).toEqual({ canonical: "/" });
   });
 
-  it("never sets og images, so the file-based card is used", () => {
+  it("defaults og:image to the site card (a page's openGraph drops the root's)", () => {
     const meta = pageMetadata({ title: "X", description: "Y", path: "/x" });
+    expect(meta.openGraph).toMatchObject({
+      images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+    });
+  });
+
+  it("leaves images out for a route with its own card file", () => {
+    const meta = pageMetadata({
+      title: "X",
+      description: "Y",
+      path: "/work/x",
+      ownCard: true,
+    });
     expect(meta.openGraph).not.toHaveProperty("images");
+    expect(meta.openGraph).toMatchObject({ siteName: "Stu Bolderson" });
   });
 });

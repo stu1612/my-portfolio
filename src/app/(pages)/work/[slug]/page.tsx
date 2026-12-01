@@ -33,6 +33,7 @@ export async function generateMetadata({
     title: entry.client,
     description: entry.summary,
     path: entry.url,
+    ownCard: true,
   });
 }
 

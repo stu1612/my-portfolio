@@ -95,3 +95,40 @@ test.describe("sitemap and robots", () => {
     expect(text).not.toMatch(/^Disallow: \/cv/m);
   });
 });
+
+test.describe("Open Graph cards", () => {
+  for (const route of routes) {
+    test(`${route}: og:image is a 1200×630 PNG`, async ({ page, request }) => {
+      await page.goto(route);
+      const image = page.locator('meta[property="og:image"]');
+      await expect(image).toHaveCount(1);
+      const url = new URL((await image.getAttribute("content"))!);
+      // og:image is absolute on the canonical origin; fetch it from this server.
+      const response = await request.get(url.pathname + url.search);
+      expect(response.status()).toBe(200);
+      expect(response.headers()["content-type"]).toBe("image/png");
+      await expect(
+        page.locator('meta[property="og:image:width"]'),
+      ).toHaveAttribute("content", "1200");
+    });
+  }
+
+  test("case studies and posts get their own card, other pages the site card", async ({
+    page,
+  }) => {
+    const card = async (route: string) => {
+      await page.goto(route);
+      const content = await page
+        .locator('meta[property="og:image"]')
+        .getAttribute("content");
+      return new URL(content!).pathname;
+    };
+    expect(await card("/about")).toBe("/opengraph-image");
+    expect(await card("/work/probell")).toMatch(
+      /^\/work\/probell\/opengraph-image/,
+    );
+    expect(await card("/blog/plans-and-an-agent")).toMatch(
+      /^\/blog\/plans-and-an-agent\/opengraph-image/,
+    );
+  });
+});
