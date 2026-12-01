@@ -246,3 +246,20 @@ test("axe passes on the sent panel", async ({ page }) => {
     .analyze();
   expect(results.violations).toEqual([]);
 });
+
+test("the CV link under the form matches the one on About", async ({
+  page,
+}) => {
+  const contactCv = page
+    .locator("main:visible")
+    .getByRole("link", { name: "download my CV" });
+  await expect(contactCv).toHaveAttribute("download", "");
+  const contactHref = await contactCv.getAttribute("href");
+
+  await page.goto("/about");
+  const aboutHref = await page
+    .locator("main:visible")
+    .getByRole("link", { name: /^Download CV/ })
+    .getAttribute("href");
+  expect(contactHref).toBe(aboutHref);
+});

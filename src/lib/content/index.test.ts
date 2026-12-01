@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { loadMdx } from "./mdx/load";
 import {
+  getAbout,
   getCaseStudies,
   getCaseStudy,
   getNow,
@@ -53,6 +54,12 @@ describe("content queries (outside production)", () => {
   it("returns the single Now entry", () => {
     expect(getNow()).toMatchObject({ slug: "now", url: "/now" });
   });
+
+  it("returns the single About entry, with Sinolabs first", () => {
+    const about = getAbout();
+    expect(about).toMatchObject({ slug: "about", url: "/about" });
+    expect(about!.experience[0].title).toContain("Sinolabs");
+  });
 });
 
 describe("content queries (production)", () => {
@@ -62,7 +69,10 @@ describe("content queries (production)", () => {
     // portfolio.mdx is still a draft; probell and sundet are published.
     expect(getCaseStudy("portfolio")).toBeUndefined();
     expect(getCaseStudy("probell")?.slug).toBe("probell");
-    expect(getNow()).toBeUndefined();
+    // now.mdx and about.mdx are published (draft: false), so they stay in
+    // production. (portfolio.mdx above covers a draft being left out.)
+    expect(getNow()?.draft).toBe(false);
+    expect(getAbout()?.draft).toBe(false);
   });
 });
 
@@ -72,6 +82,6 @@ describe("loadMdx", () => {
     expect(now).toBeDefined();
     const Content = await loadMdx(now!.code);
     const html = renderToStaticMarkup(createElement(Content));
-    expect(html).toContain("what I am working on now");
+    expect(html).toContain("building a restaurant costing app");
   });
 });

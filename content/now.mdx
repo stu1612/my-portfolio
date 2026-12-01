@@ -1,6 +1,57 @@
 ---
-updated: 2026-11-24
-draft: true
+updated: 2026-11-30
+draft: false
 ---
 
-TODO: what I am working on now.
+## Now: building a restaurant costing app
+
+In all the years I've spent in bars and restaurants, I've never seen a restaurant that could cost its dishes properly. The spreadsheets are too slow, the data is too messy, and the math is too hard. And when it comes to small businesses, the margins are so tight that a single mispriced dish can sink the whole operation. Owners and chefs struggle for time to do the costing, and when they do, they often get it wrong.
+
+So I'm building a web app that makes the process easy. Capture invoices, build an ingredient database, generate recipes from what you actually buy, and cost the dish. The app is designed to be used on a phone in the kitchen, and to be fast enough that it can be used in real time while cooking. Maybe not when they are cooking, but at least while they are plating. The goal is to make costing a natural part of the cooking process, not a separate task that gets ignored.
+
+### What it does (the plan)
+
+1. **Capture invoices.** Scan a paper supplier invoice with your phone and upload it.
+2. **Build an ingredient database.** The app pulls out line items, prices and units, and
+   keeps a running price history for each ingredient.
+3. **Generate recipes from what you actually buy.** Ask for something like "a cheeseburger
+   with fries and a side salad" and AI builds the recipe with portion weights, using only
+   ingredients that are already in your database.
+4. **Cost the dish.** You get the cost per ingredient, the total cost of the plate, a
+   suggested selling price based on typical margins for that kind of dish, and the margin
+   as a percentage and as profit per plate.
+
+### Where I'm starting
+
+Invoice capture. If the data coming in is unreliable, nothing built on top of it can be
+trusted. My first proof of concept is just extraction: getting a messy, photographed
+invoice into clean, structured data.
+
+To test it, I'm generating deliberately awkward dummy invoices (different layouts, bad
+scans, handwritten corrections, mixed units) to try to break it before it ever sees a
+real kitchen.
+
+### The interesting problems
+
+- **Messy input.** Paper invoices are crumpled, inconsistent and often annotated by hand.
+  Getting reliable structured data out of them is the hard part.
+- **Ingredient identity.** One supplier's "Mozz Fior di Latte 2.5kg" is another's
+  "Mozzarella FDL". I'm not trying to automate this away. The user confirms what an
+  ingredient really is, and the data model is designed around that human mapping step.
+- **Units and conversions.** Invoices are priced per case, kilo or unit. Recipes use grams
+  and portions. The costing is only as good as the conversions.
+- **Keeping AI honest.** The AI suggests recipes and portions, but every price and
+  calculation comes from the database, not the model. AI handles the language. Plain
+  code handles the maths.
+
+### Planned stack
+
+- **Next.js + TypeScript.** It's a web app first, so owners can use it on desktop as well
+  as on their phones.
+- **PostgreSQL.** A relational model for suppliers, invoices, ingredients, price history
+  and recipes.
+- **Claude API.** Vision to extract invoice data, and generation for recipes.
+- **Zod.** To validate everything the AI returns before it touches the database.
+
+I'm also building it AI-first: using Claude Code as a collaborator throughout, and
+writing up what works and what doesn't along the way.
