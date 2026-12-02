@@ -153,3 +153,29 @@ Proposed, for your approval (I never edit this file myself):
 ## Result
 
 Filled at close-out: what changed from the plan and why, test files changed (if any), and checks still pending for Stu.
+
+### Lighthouse baseline (step 1)
+
+Local run on Stu's Mac, production build, mobile preset, Chrome, median of 3 runs. Transfer sizes in KB. Accessibility, best practices and SEO are 1.00 on every route except `/about` SEO.
+
+| Route | Perf (median / min) | LCP ms | TBT ms | A11y | SEO | JS | Font | Total |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `/` | **0.79** / 0.74 | 3653 | 433 | 1 | 1 | 148 | 108 | 346 |
+| `/about` | 0.93 / 0.87 | 831 | 301 | 1 | **0.92** | 154 | 108 | 285 |
+| `/blog` | 0.95 / 0.93 | 784 | 265 | 1 | 1 | 154 | 108 | 289 |
+| `/blog/plans-and-an-agent` | 0.95 / 0.93 | 823 | 264 | 1 | 1 | 154 | 108 | 285 |
+| `/blog/content-that-fails-the-build` | 0.96 / 0.92 | 806 | 233 | 1 | 1 | 154 | 108 | 284 |
+| `/now` | 0.93 / 0.91 | 801 | 325 | 1 | 1 | 154 | 108 | 285 |
+| `/contact` | 0.94 / 0.87 | 789 | 288 | 1 | 1 | 166 | 108 | 296 |
+| `/work/probell` | 0.98 / 0.97 | 875 | 176 | 1 | 1 | 154 | 108 | 307 |
+| `/work/sundet` | 0.94 / 0.92 | 948 | 281 | 1 | 1 | 154 | 108 | 322 |
+| `/work/portfolio` | 0.95 / 0.89 | 2745 | 219 | 1 | 1 | 154 | 108 | 307 |
+
+Lowest values: performance 0.79 (`/`), SEO 0.92 (`/about`). Resource sizes are well inside the decision 2 limits (JS ≤ 200, fonts ≤ 150, total ≤ 1000 KB). CLS is 0 everywhere.
+
+Findings to look at in step 2:
+
+- **`/`:** below the 0.9 target. LCP 3.7 s and TBT 433 ms; Lighthouse flags `lcp-discovery-insight` and `network-dependency-tree-insight`.
+- **`/work/portfolio`:** LCP 2.7 s with the same `lcp-discovery-insight`, though the score is 0.95.
+- **`/about`:** SEO 0.92 from `link-text` (a link with non-descriptive text).
+- **TBT** is 180–430 ms across the site (JS 148–166 KB). Not a failure on its own.
