@@ -179,3 +179,7 @@ Findings to look at in step 2:
 - **`/work/portfolio`:** LCP 2.7 s with the same `lcp-discovery-insight`, though the score is 0.95.
 - **`/about`:** SEO 0.92 from `link-text` (a link with non-descriptive text).
 - **TBT** is 180–430 ms across the site (JS 148–166 KB). Not a failure on its own.
+
+### Progress note (step 2 paused)
+
+Step 2 is committed as work in progress. Done: LCP image priority on the homepage preview and case study cover, the `/about` link text, the budgets in `lighthouserc.cjs` and the `lighthouse` CI job. After the fixes: `/about` SEO is 1.0, every route is 0.94 or higher except `/` (0.85) and `/work/portfolio` (0.90), which have lower floors as known gaps. Run 1 of `npm run lighthouse` passed with the budgets. **Still to do before step 2 counts as done:** two more passing runs in a row (the plan's check), then the `docs`-free status is unchanged. Resume with `/feature 09`.

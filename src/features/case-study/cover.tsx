@@ -8,7 +8,8 @@ export function Cover({ src, alt }: { src: string; alt: string }) {
         src={src}
         alt={alt}
         fill
-        preload
+        loading="eager"
+        fetchPriority="high"
         sizes="(min-width: 64rem) 64rem, 100vw"
         // Same crop as the index preview: left-anchored, keeps the headline.
         className="object-cover object-left"
