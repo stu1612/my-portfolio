@@ -233,3 +233,15 @@ Not all of the performance change is from the fixes: TBT depends on how busy the
 ### After the build
 
 At Stu's request the four TODOs were removed: Portfolio now states the measured scores, Sundet claims nothing new, and the missing details are on the roadmap. This replaces the failing placeholder check and the TODO items listed above.
+
+### Close-out checks (2026-12-03)
+
+- **E2E and axe:** 268 passed. After the one-sentence correction to the Portfolio Outcome, the case study, placeholder and axe specs were rerun: 50 passed.
+- **Lighthouse budgets:** pass. Accessibility, best practices and SEO are 1.00 on every route. Performance 0.89 to 1.00: `/` 0.93 (floor 0.80), `/work/portfolio` 0.89 (floor 0.85), every other route 0.97 or higher (floor 0.90). Resource sizes within limits.
+- **Screenshots:** 75 with motion and 75 with reduced motion, all captured. A sample of eight was reviewed by eye and showed no broken layout. There is no design reference, and earlier plans' screenshots were not kept, so **no before-and-after comparison was made**. The Portfolio screenshot predates the sentence correction.
+- **Seen in the screenshots, not changed:** the next-project link to the Portfolio case study is titled "Self-initiated", because it shows the `client` field. The contact page lists the CV as 6 KB, which is small for a CV: open the file and confirm it is the final one.
+- **Not yet run:** the CI `lighthouse` job and WebKit (both first run on the PR).
+
+### Checks pending for Stu
+
+Follow `docs/launch.md`: keyboard pass, VoiceOver pass, real devices, domain, Resend, merge to `main`, mail test, share previews, Search Console. Also read both case study Outcome sections, and check the CV file.
