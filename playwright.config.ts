@@ -32,5 +32,16 @@ export default defineConfig({
   projects: [
     { name: "e2e", use: browser, testIgnore: /screenshots/ },
     { name: "screenshots", use: browser, testMatch: /screenshots\.spec\.ts/ },
+    // Safari's engine, smoke and axe only. On in CI; locally with WEBKIT=1,
+    // because the bundled WebKit does not run on every macOS version.
+    ...(process.env.CI || process.env.WEBKIT === "1"
+      ? [
+          {
+            name: "webkit",
+            use: devices["Desktop Safari"],
+            testMatch: /(smoke|a11y)\.spec\.ts/,
+          },
+        ]
+      : []),
   ],
 });

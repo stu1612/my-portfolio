@@ -48,3 +48,6 @@ next-env.d.ts
 
 # content collections (generated)
 /.content-collections
+
+# lighthouse ci
+/.lighthouseci/
