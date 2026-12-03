@@ -31,3 +31,18 @@ for (const route of ["/", "/about"]) {
     expect(results.violations).toEqual([]);
   });
 }
+
+// Best-practice rules are advice, not WCAG: logged as warnings, never failing.
+for (const route of routes) {
+  test(`axe best practices (warn only): ${route}`, async ({ page }) => {
+    await page.goto(route);
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(["best-practice"])
+      .analyze();
+    for (const v of violations) {
+      console.warn(
+        `[best-practice] ${route}: ${v.id} (${v.nodes.length}) ${v.help}`,
+      );
+    }
+  });
+}
