@@ -4,8 +4,7 @@ Work through these in order. "Your domain" means the bare domain you choose. No 
 
 ## 1. Before you merge
 
-- [ ] Fill the TODOs in `content/case-studies/sundet.mdx` (how the demo gets its content; Lighthouse and accessibility results).
-- [ ] Fill the TODOs in `content/case-studies/portfolio.mdx` (live URL and shipped milestones; Lighthouse and accessibility results). The scores are in `prompts/09-close-out.md` under Result.
+- [ ] Optional: close the case study gaps listed under Later in `ROADMAP.md`.
 - [ ] Check `content/now.mdx` is current and has `draft: false`.
 - [ ] Run `npm run test:e2e`. The placeholder checks must now pass.
 - [ ] On the PR to `dev`, both CI jobs pass: `checks` (including WebKit) and `lighthouse`.

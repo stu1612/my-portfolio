@@ -229,3 +229,7 @@ Not all of the performance change is from the fixes: TBT depends on how busy the
 
 - Agent: screenshots, including reduced motion (close-out). CI results for `lighthouse` and WebKit (on the PR).
 - Stu: the four TODOs and the checklist in `docs/launch.md`.
+
+### After the build
+
+At Stu's request the four TODOs were removed: Portfolio now states the measured scores, Sundet claims nothing new, and the missing details are on the roadmap. This replaces the failing placeholder check and the TODO items listed above.
