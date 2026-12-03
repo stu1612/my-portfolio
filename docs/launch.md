@@ -1,6 +1,6 @@
 # Launch checklist
 
-Work through these in order. "Your domain" means the bare domain you choose. No secret values belong in this file or in the repo.
+Work through these in order. "Your domain" means the bare domain you choose. No secret values belong in this file or in the repo. For a list of everywhere the domain goes, see [domain.md](domain.md).
 
 ## 1. Before you merge
 
