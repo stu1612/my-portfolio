@@ -28,8 +28,10 @@ export function Preview({
             alt={row.preview.alt}
             fill
             sizes="(min-width: 1024px) 45vw, (min-width: 720px) calc(100vw - 4rem), calc(100vw - 2rem)"
-            // All are needed straight away; the first is the likely LCP.
-            {...(index === 0 ? { preload: true } : { loading: "eager" })}
+            // All are needed straight away. The first is the likely LCP, so it
+            // gets the bandwidth; the rest load without competing with it.
+            loading="eager"
+            fetchPriority={index === 0 ? "high" : "low"}
             data-preview={row.slug}
             data-shown={index === shown}
             aria-hidden={index === shown ? undefined : true}

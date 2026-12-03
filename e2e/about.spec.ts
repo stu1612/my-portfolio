@@ -38,7 +38,7 @@ test("the case study and blog links go to published pages", async ({
   const caseStudy = experience(page).getByRole("link", { name: /Case study/ });
   await expect(caseStudy).toHaveAttribute("href", "/work/probell");
   const blog = main(page).locator("article").getByRole("link", {
-    name: "here",
+    name: "written up the process",
   });
   await expect(blog).toHaveAttribute("href", "/blog/plans-and-an-agent");
 

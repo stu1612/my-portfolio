@@ -25,7 +25,7 @@ Current intent only: one line per plan, no implementation detail. Details belong
 
 ## Later
 
-- Sundet case study: fill the two visible TODOs (how the demo gets its content; Lighthouse and accessibility scores)
+- [ ] Case study gaps (removed TODOs): Sundet, how the demo gets its content, and its Lighthouse and accessibility scores; Portfolio, live URL, shipped milestones and manual accessibility checks
 - Sinolabs testimonial on About, once Jacob approves the wording (content change, plus the e2e "no testimonial" check flips)
 - Probell testimonial from Gazmend
 - Hand-written project changelogs

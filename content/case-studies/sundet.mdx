@@ -55,8 +55,6 @@ All data logic lives in mapper files, never in components. Each piece of content
   sends people to the wrong hall; an apology doesn't.
 </Callout>
 
-TODO: one line on how the demo is served. Does it run on a separate Hygraph project with Sundet sample content, or on the local fallback data? If it's the fallback data, say so plainly, and say what visitors see where fixtures and training would be.
-
 ## What went wrong
 
 **Hygraph rate limits in development.** Mid-build, Hygraph started returning HTTP 429 (too many requests). Dev-server reloads were firing far more reads than real visitors would. Because pages are generated statically, production traffic never queries Hygraph per visit. That made it a development nuisance, not a production risk, but I checked which routes fetch at request time before I concluded that.
@@ -99,5 +97,3 @@ TODO: one line on how the demo is served. Does it run on a separate Hygraph proj
 ## Outcome
 
 The demo is live at sundet-basket.vercel.app.
-
-TODO: Lighthouse mobile scores and accessibility audit results (WCAG 2.1 AA), with before and after if available.
