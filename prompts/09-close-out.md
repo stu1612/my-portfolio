@@ -180,6 +180,8 @@ Findings to look at in step 2:
 - **`/about`:** SEO 0.92 from `link-text` (a link with non-descriptive text).
 - **TBT** is 180–430 ms across the site (JS 148–166 KB). Not a failure on its own.
 
-### Progress note (step 2 paused)
+### Budgets (step 2)
 
-Step 2 is committed as work in progress. Done: LCP image priority on the homepage preview and case study cover, the `/about` link text, the budgets in `lighthouserc.cjs` and the `lighthouse` CI job. After the fixes: `/about` SEO is 1.0, every route is 0.94 or higher except `/` (0.85) and `/work/portfolio` (0.90), which have lower floors as known gaps. Run 1 of `npm run lighthouse` passed with the budgets. **Still to do before step 2 counts as done:** two more passing runs in a row (the plan's check), then the `docs`-free status is unchanged. Resume with `/feature 09`.
+LCP image priority on the homepage preview and case study cover, the `/about` link text, the budgets in `lighthouserc.cjs` and the `lighthouse` CI job. `/` and `/work/portfolio` have lower performance floors as known gaps.
+
+Three local runs in a row passed on 2026-12-03 (`/` 0.89, 0.89, 0.92; every other route 0.95 or higher). Two earlier runs failed on performance (`/` 0.70, `/about` 0.88) on a recently restarted, busy Mac; the swings were mostly in TBT. The budgets were not changed. CI has not run the job yet.
