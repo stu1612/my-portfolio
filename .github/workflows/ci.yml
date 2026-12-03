@@ -15,11 +15,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
       - run: npm run test:e2e
+      # Runs even if the Chrome tests fail, so both results are visible.
+      - run: npm run test:webkit
+        if: ${{ !cancelled() }}
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
