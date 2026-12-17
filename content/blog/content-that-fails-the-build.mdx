@@ -2,7 +2,7 @@
 title: Content that fails the build, not the page
 description: Typed MDX collections, checked at build time, so a typo in a post never deploys.
 published: 2026-11-24
-updated: 2026-11-28
+updated: 2026-12-17
 tags:
   - Next.js
   - MDX
@@ -25,3 +25,9 @@ Content Collections reads `content/`, checks each file's frontmatter against a Z
 ## Drafts
 
 Every entry has a `draft` flag. Drafts show in development and are left out of production builds, through one filter in one module.
+
+## A gap I found later
+
+This post originally implied a bad file can't reach production. That was only half true. A wrong or misspelt field fails the build, but invalid YAML does not. An unquoted colon in a title, for example, made the whole file disappear from the build with no error: the page was simply missing. I reproduced it with a case study.
+
+Content Collections reads the files before it starts listening for errors, so the parse error is lost. Upgrading didn't change that. The fix is a check after loading: the build compares the files in `content/case-studies` and `content/blog` with the entries that loaded, and in production it fails and names any file that is missing. In development it only warns. Now a broken file fails the build too.
