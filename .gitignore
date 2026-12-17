@@ -51,3 +51,6 @@ next-env.d.ts
 
 # lighthouse ci
 /.lighthouseci/
+
+# Personal retro notes
+/docs/retro/

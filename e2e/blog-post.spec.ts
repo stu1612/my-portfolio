@@ -53,7 +53,7 @@ test.describe("header", () => {
     await expect(header(page)).toContainText("Next.js · MDX", {
       ignoreCase: true,
     });
-    await expect(header(page)).toContainText("Updated 28 Nov 2026", {
+    await expect(header(page)).toContainText("Updated 17 Dec 2026", {
       ignoreCase: true,
     });
   });
@@ -62,7 +62,7 @@ test.describe("header", () => {
     await page.goto(OLDEST);
     await expect(header(page).locator("time")).toHaveAttribute(
       "datetime",
-      "2026-11-28",
+      "2026-12-17",
     );
     await page.goto(NEWEST);
     await expect(morePosts(page).locator("time")).toHaveAttribute(
