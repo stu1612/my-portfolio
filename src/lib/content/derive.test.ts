@@ -6,6 +6,7 @@ import {
   nextCaseStudy,
   olderPost,
   readingMinutes,
+  skippedFiles,
   slugFromPath,
   sortCaseStudies,
   sortPosts,
@@ -139,5 +140,21 @@ describe("olderPost", () => {
   it("is undefined with one post or an unknown slug", () => {
     expect(olderPost([{ slug: "new" }], "new")).toBeUndefined();
     expect(olderPost(items, "zzz")).toBeUndefined();
+  });
+});
+
+describe("skippedFiles", () => {
+  it("is empty when every file loaded", () => {
+    expect(skippedFiles(["a.mdx", "b.mdx"], ["b", "a"])).toEqual([]);
+  });
+
+  it("names the files that produced no entry", () => {
+    expect(skippedFiles(["a.mdx", "broken.mdx", "b.mdx"], ["a", "b"])).toEqual([
+      "broken.mdx",
+    ]);
+  });
+
+  it("returns everything when nothing loaded", () => {
+    expect(skippedFiles(["a.mdx", "b.mdx"], [])).toEqual(["a.mdx", "b.mdx"]);
   });
 });

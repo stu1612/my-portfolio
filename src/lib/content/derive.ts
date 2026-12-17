@@ -60,6 +60,19 @@ export function assertSingle<T>(items: readonly T[], name: string): T {
 }
 
 /**
+ * Files on disk that produced no entry. Content Collections drops a file whose
+ * frontmatter is not valid YAML without raising an error, so we compare the
+ * folder with what was loaded. Returns file names, in the order given.
+ */
+export function skippedFiles(
+  onDisk: readonly string[],
+  loadedSlugs: readonly string[],
+): string[] {
+  const loaded = new Set(loadedSlugs);
+  return onDisk.filter((file) => !loaded.has(slugFromPath(file)));
+}
+
+/**
  * Reserved slug for a dynamic route with nothing published. Cache Components
  * rejects an empty generateStaticParams, so the route prerenders this one
  * slug and its page calls notFound().
